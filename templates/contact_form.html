@@ -1,0 +1,150 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}{{ contact_type }} / {{ page_title }}{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>{{ page_title }}</h1>
+        <p>Enter the {{ contact_type | lower }} information.</p>
+    </div>
+
+    <a href="{{ url_for(back_endpoint) }}"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</div>
+
+<div class="contact-form-layout">
+
+    <section class="panel">
+
+        <div class="contact-profile">
+
+            <div class="large-contact-avatar">
+
+                {% if contact_type == 'Customer' %}
+                    ♙
+                {% else %}
+                    ▣
+                {% endif %}
+
+            </div>
+
+            <h2>{{ contact_type }} Profile</h2>
+
+            <p>
+                Keep your contact information organized
+                and up to date.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h3>Contact Information</h3>
+                <p>Fields marked with * are required.</p>
+            </div>
+
+        </div>
+
+        <form method="POST">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="form-group">
+
+                <label for="name">
+                    {{ contact_type }} Name *
+                </label>
+
+                <input type="text"
+                       id="name"
+                       name="name"
+                       maxlength="150"
+                       value="{{ form.get('name') or '' }}"
+                       placeholder="Enter full name"
+                       required>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           maxlength="30"
+                           value="{{ form.get('phone') or '' }}"
+                           placeholder="07XXXXXXXX">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           maxlength="150"
+                           value="{{ form.get('email') or '' }}"
+                           placeholder="example@email.com">
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="address">Address</label>
+
+                <textarea id="address"
+                          name="address"
+                          rows="4"
+                          maxlength="500"
+                          placeholder="Enter address">{{ form.get('address') or '' }}</textarea>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a href="{{ url_for(back_endpoint) }}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Save {{ contact_type }}
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}

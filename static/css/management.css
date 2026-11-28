@@ -1,0 +1,372 @@
+
+/* ==========================================
+   ZARVEX MANAGEMENT STYLES
+   ========================================== */
+
+/* Buttons */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background: #16a34a;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #15803d;
+}
+
+.btn-secondary {
+    background: white;
+    color: #475569;
+    border-color: #cbd5e1;
+}
+
+.btn-secondary:hover {
+    background: #f1f5f9;
+}
+
+.btn-edit {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 7px 12px;
+}
+
+.btn-edit:hover {
+    background: #bfdbfe;
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 7px 12px;
+}
+
+.btn-danger:hover {
+    background: #fecaca;
+}
+
+.full-width {
+    width: 100%;
+}
+
+
+/* Notifications */
+
+.notification {
+    padding: 15px 18px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    border: 1px solid;
+}
+
+.notification.success {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.notification.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+
+/* Management layout */
+
+.management-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.form-panel {
+    max-width: 1000px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* Forms */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select,
+.filter-bar input,
+.filter-bar select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    color: #0f172a;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.filter-bar input:focus,
+.filter-bar select:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.form-group small {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.form-section-heading {
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.form-section-heading h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.form-section-heading p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 25px;
+}
+
+.information-note {
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Search and filtering */
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.filter-bar input {
+    flex: 1;
+}
+
+.filter-bar select {
+    width: 190px;
+}
+
+
+/* Product table */
+
+.product-table {
+    min-width: 1050px;
+}
+
+.product-table td {
+    vertical-align: middle;
+}
+
+.product-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.product-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #dcfce7;
+    color: #15803d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.product-name strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.product-name small {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.barcode-text {
+    font-family: Consolas, monospace;
+    color: #475569;
+    font-size: 12px;
+}
+
+.profit-text {
+    color: #15803d;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.loss-text {
+    color: #dc2626;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* Status labels */
+
+.neutral-badge,
+.danger-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.neutral-badge {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.danger-badge {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* Table actions */
+
+.table-actions {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.edit-details summary {
+    list-style: none;
+}
+
+.edit-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.edit-details form {
+    background: #f8fafc;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    min-width: 150px;
+}
+
+.edit-details form p {
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.edit-details .form-group {
+    margin-bottom: 12px;
+}
+
+.confirm-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 1100px) {
+
+    .management-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-bar {
+        flex-wrap: wrap;
+    }
+
+    .filter-bar input {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-bar select {
+        width: 100%;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .form-actions .btn {
+        flex: 1;
+    }
+}

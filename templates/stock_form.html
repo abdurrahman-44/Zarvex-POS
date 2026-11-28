@@ -1,0 +1,169 @@
+
+{% extends "base.html" %}
+
+{% block title %}Stock {{ movement_type }} | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Inventory / Stock {{ movement_type }}{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Stock {{ movement_type }}</h1>
+        <p>Manage your product stock quantity.</p>
+    </div>
+
+    <a href="{{ url_for('inventory') }}"
+       class="btn btn-secondary">
+        Back to Inventory
+    </a>
+
+</div>
+
+<div class="stock-form-layout">
+
+    <!-- Product Information -->
+
+    <section class="panel">
+
+        <div class="stock-product-profile">
+
+            <div class="large-product-avatar">
+                {{ product.product_name[0] | upper }}
+            </div>
+
+            <h2>{{ product.product_name }}</h2>
+
+            <p>{{ product.barcode }}</p>
+
+        </div>
+
+        <div class="stock-information">
+
+            <div class="stock-info-row">
+                <span>Available Stock</span>
+                <strong>{{ product.stock_quantity }} units</strong>
+            </div>
+
+            <div class="stock-info-row">
+                <span>Reorder Level</span>
+                <strong>{{ product.reorder_level }}</strong>
+            </div>
+
+            <div class="stock-info-row">
+                <span>Purchase Price</span>
+                <strong>{{ product.purchase_price | money }}</strong>
+            </div>
+
+            <div class="stock-info-row">
+                <span>Selling Price</span>
+                <strong>{{ product.selling_price | money }}</strong>
+            </div>
+
+            <div class="stock-info-row">
+                <span>Expiry Date</span>
+                <strong>{{ product.expiry_date or 'Not set' }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Stock Update Form -->
+
+    <section class="panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h3>Stock {{ movement_type }} Details</h3>
+                <p>Enter the quantity and reason.</p>
+            </div>
+
+        </div>
+
+        {% if movement_type == 'OUT' and product.stock_quantity == 0 %}
+
+            <p>This product has no available stock.</p>
+
+        {% else %}
+
+        <form method="POST"
+              action="{{ url_for('update_stock', product_id=product.product_id, movement_type=movement_type.lower()) }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="movement-banner {{ 'movement-in' if movement_type == 'IN' else 'movement-out' }}">
+
+                {% if movement_type == 'IN' %}
+                    + Increase Product Stock
+                {% else %}
+                    - Decrease Product Stock
+                {% endif %}
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="quantity">Quantity *</label>
+
+                <input type="number"
+                       id="quantity"
+                       name="quantity"
+                       min="1"
+                       max="{{ product.stock_quantity if movement_type == 'OUT' else 1000000 - product.stock_quantity }}"
+                       step="1"
+                       value="{{ form.get('quantity', '') }}"
+                       placeholder="Enter quantity"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="reason">Reason *</label>
+
+                <textarea id="reason"
+                          name="reason"
+                          rows="4"
+                          maxlength="250"
+                          placeholder="Enter reason for stock movement"
+                          required>{{ form.get('reason', '') }}</textarea>
+
+            </div>
+
+            <div class="information-note">
+
+                This operation will update the product quantity
+                and record the movement in stock history.
+
+            </div>
+
+            <div class="form-actions">
+
+                <a href="{{ url_for('inventory') }}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn {{ 'btn-primary' if movement_type == 'IN' else 'btn-remove-stock' }}">
+
+                    Confirm Stock {{ movement_type }}
+
+                </button>
+
+            </div>
+
+        </form>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

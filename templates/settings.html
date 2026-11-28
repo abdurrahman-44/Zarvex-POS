@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block title %}Settings | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}System Settings{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>System Settings</h1>
+        <p>Customize your supermarket and receipt information.</p>
+    </div>
+
+</div>
+
+<section class="panel system-form">
+
+    <div class="panel-heading">
+        <h3>Business Information</h3>
+    </div>
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form-group">
+
+            <label>Supermarket Name</label>
+
+            <input type="text"
+                   name="store_name"
+                   value="{{ settings.store_name }}"
+                   maxlength="150"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Business Address</label>
+
+            <textarea name="store_address"
+                      maxlength="300"
+                      rows="3">{{ settings.store_address }}</textarea>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Contact Number</label>
+
+                <input type="tel"
+                       name="store_phone"
+                       maxlength="30"
+                       value="{{ settings.store_phone }}">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Business Email</label>
+
+                <input type="email"
+                       name="store_email"
+                       maxlength="150"
+                       value="{{ settings.store_email }}">
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Receipt Footer Message</label>
+
+            <textarea name="receipt_footer"
+                      maxlength="250"
+                      rows="3">{{ settings.receipt_footer }}</textarea>
+
+        </div>
+
+        <div class="information-note">
+
+            Changes will appear on receipts.
+            Currency remains Sri Lankan Rupees (LKR).
+
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-primary">
+                Save Settings
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

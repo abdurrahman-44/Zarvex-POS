@@ -1,0 +1,134 @@
+
+{% extends "base.html" %}
+
+{% block title %}Product Suppliers | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Suppliers / Assign Products{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Product Supplier Assignments</h1>
+        <p>Connect supermarket products with their suppliers.</p>
+    </div>
+
+    <a href="{{ url_for('suppliers') }}"
+       class="btn btn-secondary">
+        Back to Suppliers
+    </a>
+
+</div>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h3>Manage Product Suppliers</h3>
+            <p>Select a supplier and save each product.</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+
+        <table class="contacts-table">
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Barcode</th>
+                    <th>Current Supplier</th>
+                    <th>Assign Supplier</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+
+                    <td>
+                        <strong>{{ product.product_name }}</strong>
+                    </td>
+
+                    <td>{{ product.barcode }}</td>
+
+                    <td>
+
+                        {% if product.supplier_name %}
+
+                            <span class="status-badge">
+                                {{ product.supplier_name }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="warning-badge">
+                                Not Assigned
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <form method="POST"
+                              class="supplier-assign-form"
+                              action="{{ url_for('assign_supplier', product_id=product.product_id) }}">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <select name="supplier_id">
+
+                                <option value="">
+                                    No Supplier
+                                </option>
+
+                                {% for supplier in suppliers %}
+
+                                <option value="{{ supplier.supplier_id }}"
+                                    {{ 'selected' if product.supplier_id == supplier.supplier_id else '' }}>
+
+                                    {{ supplier.supplier_name }}
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Save
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4" class="empty-state">
+                        No products available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

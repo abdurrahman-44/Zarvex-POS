@@ -1,0 +1,71 @@
+
+# ==========================================
+# ZARVEX POS - GIT IGNORE
+# ==========================================
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Database files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Database backups
+backups/
+
+# Security and environment files
+.secret_key
+.env
+.env.*
+instance/
+*.pem
+*.key
+
+# Development backups
+*_backup.py
+*_backup.html
+*_backup.css
+*.old/
+*.bak
+
+# Temporary branding scripts
+rebrand.py
+final_rebrand.py
+create_branding.py
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Generated reports
+exports/
+generated_reports/
+
+# Python build files
+build/
+dist/
+*.egg-info/
+
+create_users.py
+reset_password.py

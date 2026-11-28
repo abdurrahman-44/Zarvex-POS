@@ -1,0 +1,151 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customer Details | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Customers / Details{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Customer Details</h1>
+        <p>Contact information and purchase history.</p>
+    </div>
+
+    <a href="{{ url_for('customers') }}"
+       class="btn btn-secondary">
+        Back to Customers
+    </a>
+
+</div>
+
+<section class="panel contact-detail-banner">
+
+    <div class="large-contact-avatar">
+        {{ customer.customer_name[0] | upper }}
+    </div>
+
+    <div class="contact-detail-info">
+
+        <h2>{{ customer.customer_name }}</h2>
+
+        <p>Customer ID: CUS-{{ customer.customer_id }}</p>
+
+        <p>Phone: {{ customer.phone or 'Not provided' }}</p>
+
+        <p>Email: {{ customer.email or 'Not provided' }}</p>
+
+        <p>Address: {{ customer.address or 'Not provided' }}</p>
+
+    </div>
+
+    <a href="{{ url_for('edit_customer', customer_id=customer.customer_id) }}"
+       class="btn btn-edit">
+        Edit Profile
+    </a>
+
+</section>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon blue">▤</div>
+        <p>Total Purchases</p>
+        <h2>{{ purchases | length }}</h2>
+        <small>Completed transactions</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">Rs.</div>
+        <p>Total Spending</p>
+        <h2>{{ total_spent | money }}</h2>
+        <small>Total recorded purchase value</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">Rs.</div>
+        <p>Average Purchase</p>
+
+        <h2>
+            {{ (total_spent / (purchases | length) if purchases else 0) | money }}
+        </h2>
+
+        <small>Average transaction value</small>
+    </div>
+
+</div>
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <h3>Purchase History</h3>
+            <p>Previous customer transactions.</p>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Invoice</th>
+                    <th>Date</th>
+                    <th>Discount</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Receipt</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for sale in purchases %}
+
+                <tr>
+
+                    <td>{{ sale.invoice_number }}</td>
+
+                    <td>{{ sale.local_date }}</td>
+
+                    <td>{{ sale.discount | money }}</td>
+
+                    <td>{{ sale.total_amount | money }}</td>
+
+                    <td>{{ sale.payment_method }}</td>
+
+                    <td>
+
+                        <a href="{{ url_for('receipt', sale_id=sale.sale_id) }}"
+                           class="btn btn-secondary">
+                            View Receipt
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        This customer has no purchases yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

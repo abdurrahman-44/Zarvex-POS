@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#16a34a">
+
+    <title>Login | Zarvex POS</title>
+
+    <!-- Favicon -->
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='images/branding/favicon.svg') }}">
+
+    <!-- Existing login stylesheet -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+
+    <!-- Zarvex branding stylesheet -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/branding.css') }}">
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Left branding section -->
+
+        <div class="brand-section">
+
+            <div class="brand">
+
+                <img
+                    src="{{ url_for('static', filename='images/branding/logo-mark.svg') }}"
+                    class="zarvex-brand-mark"
+                    alt="Zarvex Logo">
+
+                <h2>ZARVEX POS</h2>
+
+            </div>
+
+            <div class="brand-content">
+
+                <span class="brand-label">
+                    RETAIL MANAGEMENT SYSTEM
+                </span>
+
+                <h1>
+                    Smarter retail.<br>
+                    Simpler management.
+                </h1>
+
+                <p>
+                    Your complete solution for supermarket
+                    billing, inventory and business management.
+                </p>
+
+                <div class="features">
+
+                    <div>✓ Fast and efficient billing</div>
+
+                    <div>✓ Real-time inventory management</div>
+
+                    <div>✓ Powerful sales reporting</div>
+
+                    <div>✓ Secure employee access</div>
+
+                </div>
+
+                <p style="margin-top: 25px; font-weight: 600;">
+                    Built for Smarter Business.
+                </p>
+
+            </div>
+
+            <div class="copyright">
+                &copy; 2026 Zarvex POS.
+                All rights reserved.
+            </div>
+
+        </div>
+
+
+        <!-- Right login section -->
+
+        <div class="form-section">
+
+            <div class="login-card">
+
+                <span class="form-label">
+                    EMPLOYEE PORTAL
+                </span>
+
+                <h2>Welcome back</h2>
+
+                <p class="subtitle">
+                    Sign in to access your workspace.
+                </p>
+
+
+                <!-- Error and success messages -->
+
+                {% with messages = get_flashed_messages(
+                    with_categories=true) %}
+
+                    {% for category, message in messages %}
+
+                        <div class="alert {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endwith %}
+
+
+                <!-- Secure login form -->
+
+                <form method="POST"
+                      action="{{ url_for('login') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               placeholder="Enter your username"
+                               autocomplete="username"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Sign in &rarr;
+                    </button>
+
+                </form>
+
+                <div class="security">
+                    Secure employee authentication
+                </div>
+
+                <div class="version">
+                    Zarvex POS | Version 1.0.0
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

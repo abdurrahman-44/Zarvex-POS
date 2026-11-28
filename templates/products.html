@@ -1,0 +1,306 @@
+
+{% extends "base.html" %}
+
+{% block title %}Products | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Products{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Products</h1>
+        <p>Manage your supermarket product catalogue.</p>
+    </div>
+
+    <a href="{{ url_for('add_product') }}"
+       class="btn btn-primary">
+        + Add Product
+    </a>
+
+</div>
+
+
+<!-- Product statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon green">▣</div>
+
+        <p>Total Products</p>
+
+        <h2>{{ total_products }}</h2>
+
+        <small>Registered products</small>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon blue">▤</div>
+
+        <p>Categories</p>
+
+        <h2>{{ categories | length }}</h2>
+
+        <small>Product classifications</small>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon orange">!</div>
+
+        <p>Low Stock</p>
+
+        <h2>{{ low_stock }}</h2>
+
+        <small>Products requiring attention</small>
+
+    </div>
+
+</div>
+
+
+<!-- Product table -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <h3>Product Catalogue</h3>
+            <p>{{ products | length }} products found</p>
+        </div>
+
+    </div>
+
+
+    <!-- Search and filters -->
+
+    <form method="GET"
+          action="{{ url_for('products') }}"
+          class="filter-bar">
+
+        <input type="text"
+               name="search"
+               placeholder="Search product name or barcode..."
+               value="{{ search }}">
+
+        <select name="category">
+
+            <option value="">All Categories</option>
+
+            {% for category in categories %}
+
+            <option value="{{ category.category_id }}"
+                {% if selected_category == category.category_id | string %}
+                    selected
+                {% endif %}>
+
+                {{ category.category_name }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+
+        <a href="{{ url_for('products') }}"
+           class="btn btn-secondary">
+            Reset
+        </a>
+
+    </form>
+
+
+    <div class="table-container">
+
+        <table class="product-table">
+
+            <thead>
+
+                <tr>
+                    <th>Product</th>
+                    <th>Barcode</th>
+                    <th>Category</th>
+                    <th>Cost Price</th>
+                    <th>Selling Price</th>
+                    <th>Unit Profit</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="product-name">
+
+                            <div class="product-avatar">
+                                {{ product.product_name[0] | upper }}
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    {{ product.product_name }}
+                                </strong>
+
+                                <small>
+                                    ID: {{ product.product_id }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+                        <span class="barcode-text">
+                            {{ product.barcode }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ product.category_name or 'Uncategorized' }}
+                    </td>
+
+                    <td>
+                        {{ product.purchase_price | money }}
+                    </td>
+
+                    <td>
+                        {{ product.selling_price | money }}
+                    </td>
+
+                    <td>
+
+                        {% set profit = product.selling_price - product.purchase_price %}
+
+                        <span class="{{ 'profit-text' if profit >= 0 else 'loss-text' }}">
+
+                            {{ profit | money }}
+
+                        </span>
+
+                    </td>
+
+                    <td>{{ product.stock_quantity }}</td>
+
+                    <td>
+
+                        {% if product.stock_quantity == 0 %}
+
+                            <span class="danger-badge">
+                                Out of Stock
+                            </span>
+
+                        {% elif product.stock_quantity <= product.reorder_level %}
+
+                            <span class="warning-badge">
+                                Low Stock
+                            </span>
+
+                        {% else %}
+
+                            <span class="status-badge">
+                                In Stock
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <div class="table-actions">
+
+                            <a href="{{ url_for('edit_product', product_id=product.product_id) }}"
+                               class="btn btn-edit">
+                                Edit
+                            </a>
+
+                            <details class="edit-details">
+
+                                <summary class="btn btn-danger">
+                                    Delete
+                                </summary>
+
+                                <form method="POST"
+                                      action="{{ url_for('delete_product', product_id=product.product_id) }}">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    <label class="confirm-label">
+
+                                        <input type="checkbox"
+                                               name="confirm_delete"
+                                               value="yes"
+                                               required>
+
+                                        Confirm deletion
+
+                                    </label>
+
+                                    <button class="btn btn-danger">
+                                        Delete Product
+                                    </button>
+
+                                </form>
+
+                            </details>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="9" class="empty-state">
+
+                        No products found.
+
+                        <br><br>
+
+                        <a href="{{ url_for('add_product') }}"
+                           class="btn btn-primary">
+                            Add Product
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

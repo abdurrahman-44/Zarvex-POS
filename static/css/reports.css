@@ -1,0 +1,742 @@
+
+/* ==========================================
+   ZARVEX POS - SALES ANALYTICS
+   ========================================== */
+
+.reports-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.report-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* DATE FILTERS */
+
+.report-filter-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.report-period-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.report-period {
+    display: inline-block;
+    padding: 11px 16px;
+    background: #f1f5f9;
+    color: #475569;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.report-period:hover {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.report-period.selected {
+    background: #16a34a;
+    color: white;
+}
+
+.report-date-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.report-date-form .form-group {
+    margin-bottom: 0;
+}
+
+.report-date-form input {
+    min-width: 140px;
+}
+
+.report-range {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.report-range strong {
+    color: #334155;
+    font-size: 14px;
+}
+
+.report-range p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.report-range small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+
+/* FINANCIAL STATISTICS */
+
+.report-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        4, minmax(0, 1fr)
+    );
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.report-stat-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+    transition: transform 0.2s,
+                box-shadow 0.2s;
+}
+
+.report-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.report-stat-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.report-stat-icon.green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.report-stat-icon.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.report-stat-icon.orange {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.report-stat-icon.purple {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+.report-stat-icon.cyan {
+    background: #cffafe;
+    color: #0891b2;
+}
+
+.report-stat-icon.pink {
+    background: #fce7f3;
+    color: #db2777;
+}
+
+.report-stat-card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.report-stat-card h2 {
+    color: #0f172a;
+    font-size: clamp(18px, 1.7vw, 25px);
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.report-stat-card small {
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.report-positive {
+    color: #15803d !important;
+    font-weight: 600;
+}
+
+.report-negative {
+    color: #dc2626 !important;
+    font-weight: 600;
+}
+
+
+/* REPORT SECTIONS */
+
+.report-section {
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.report-two-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr)
+                           minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* REVENUE AND PROFIT CHART */
+
+.report-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.report-chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.report-chart-legend i {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+.legend-revenue {
+    background: #16a34a;
+}
+
+.legend-profit {
+    background: #60a5fa;
+}
+
+.legend-loss {
+    background: #ef4444;
+}
+
+.report-chart-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding: 20px 0 10px;
+}
+
+.report-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    min-width: 100%;
+    width: max-content;
+}
+
+.report-chart-column {
+    flex: 1;
+    min-width: 42px;
+    max-width: 100px;
+    text-align: center;
+}
+
+.report-bar-area {
+    height: 230px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    border-bottom: 1px solid #cbd5e1;
+    background: repeating-linear-gradient(
+        to top,
+        transparent,
+        transparent 56px,
+        #f1f5f9 56px,
+        #f1f5f9 57px
+    );
+}
+
+.report-bar {
+    width: 18px;
+    max-width: 42%;
+    border-radius: 5px 5px 0 0;
+    transition: opacity 0.2s;
+}
+
+.report-bar:hover {
+    opacity: 0.7;
+}
+
+.revenue-bar {
+    background: linear-gradient(
+        to top, #15803d, #4ade80
+    );
+}
+
+.profit-bar {
+    background: linear-gradient(
+        to top, #2563eb, #93c5fd
+    );
+}
+
+.loss-bar {
+    background: #ef4444;
+}
+
+.report-chart-label {
+    display: block;
+    color: #64748b;
+    font-size: 10px;
+    margin-top: 12px;
+    white-space: nowrap;
+}
+
+.report-chart-note {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 12px;
+}
+
+
+/* BEST-SELLING PRODUCTS */
+
+.report-ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.report-ranking-item {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.report-ranking-item:last-child {
+    border-bottom: none;
+}
+
+.report-ranking-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.report-rank {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dcfce7;
+    color: #15803d;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.report-ranking-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.report-ranking-name small {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.report-progress-track {
+    width: 100%;
+    height: 9px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.report-progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg, #16a34a, #4ade80
+    );
+    border-radius: 20px;
+}
+
+.report-product-revenue {
+    display: block;
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+
+/* PAYMENT ANALYTICS */
+
+.report-payment-total {
+    padding: 20px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.report-payment-total small {
+    color: #15803d;
+    font-size: 12px;
+}
+
+.report-payment-total h2 {
+    color: #15803d;
+    font-size: 26px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.report-payment-item {
+    margin-bottom: 22px;
+}
+
+.report-payment-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.report-payment-heading > div:last-child {
+    text-align: right;
+}
+
+.report-payment-heading small {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.card-payment-fill {
+    background: linear-gradient(
+        90deg, #2563eb, #60a5fa
+    );
+}
+
+
+/* CUSTOMER ANALYTICS */
+
+.report-customer-summary {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.report-customer-summary h3 {
+    font-size: 15px;
+    color: #334155;
+    margin-bottom: 15px;
+}
+
+.report-customer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.report-customer-grid > div {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.report-customer-grid small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.report-customer-grid strong {
+    color: #0f172a;
+    font-size: 26px;
+}
+
+
+/* REPORT TABLES */
+
+.report-table {
+    min-width: 800px;
+}
+
+.report-table td {
+    font-size: 13px;
+}
+
+.report-table tfoot {
+    background: #f0fdf4;
+    font-weight: 700;
+    color: #15803d;
+}
+
+.report-table tfoot td {
+    border-top: 2px solid #bbf7d0;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.report-daily-table {
+    max-height: 550px;
+    overflow: auto;
+}
+
+
+/* EMPTY STATES */
+
+.report-empty {
+    text-align: center;
+    padding: 45px 20px;
+    color: #64748b;
+}
+
+.report-empty span {
+    font-size: 48px;
+    color: #cbd5e1;
+}
+
+.report-empty h3 {
+    font-size: 18px;
+    margin: 15px 0 8px;
+}
+
+.report-empty p {
+    font-size: 13px;
+}
+
+
+/* REPORT FOOTER */
+
+.report-footer {
+    padding: 20px;
+    text-align: center;
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+.report-footer strong {
+    color: #15803d;
+}
+
+.report-footer small {
+    color: #94a3b8;
+}
+
+.report-print-header {
+    display: none;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1350px) {
+
+    .report-stats-grid {
+        grid-template-columns: repeat(
+            3, minmax(0, 1fr)
+        );
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .report-two-columns {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .report-stats-grid {
+        grid-template-columns: repeat(
+            2, minmax(0, 1fr)
+        );
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .report-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-range {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .report-date-form {
+        width: 100%;
+    }
+
+    .report-date-form .form-group {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   PRINTABLE BUSINESS REPORT
+   ========================================== */
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body:has(.reports-page) {
+        background: white !important;
+        color: black !important;
+    }
+
+    body:has(.reports-page) .sidebar,
+    body:has(.reports-page) .topbar,
+    body:has(.reports-page) .no-print,
+    body:has(.reports-page) .notification,
+    .reports-page .page-heading {
+        display: none !important;
+    }
+
+    body:has(.reports-page) .app-layout,
+    body:has(.reports-page) .workspace,
+    body:has(.reports-page) .main-content {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .report-print-header {
+        display: block;
+        text-align: center;
+        border-bottom: 2px solid #333;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .report-print-header h1 {
+        font-size: 25px;
+        margin-bottom: 5px;
+    }
+
+    .report-print-header h2 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .report-print-header p {
+        font-size: 11px;
+    }
+
+    .report-stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    .report-stat-card {
+        padding: 12px;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .report-stat-card h2 {
+        font-size: 16px;
+    }
+
+    .report-stat-icon {
+        display: none;
+    }
+
+    .report-two-columns {
+        display: block;
+    }
+
+    .report-section {
+        box-shadow: none;
+        margin-bottom: 18px;
+    }
+
+    .report-chart-scroll {
+        display: none;
+    }
+
+    .report-chart-legend,
+    .report-chart-note {
+        display: none;
+    }
+
+    .reports-page .table-container,
+    .report-daily-table {
+        overflow: visible !important;
+        max-height: none !important;
+    }
+
+    .report-table {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .report-table th,
+    .report-table td {
+        font-size: 10px;
+        padding: 8px;
+    }
+
+    .report-table thead {
+        display: table-header-group;
+    }
+
+    .report-table tr {
+        break-inside: avoid;
+    }
+
+    .report-progress-fill,
+    .report-stat-card,
+    .report-payment-total {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+}

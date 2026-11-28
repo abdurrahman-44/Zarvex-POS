@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex">
+
+    <meta name="theme-color" content="#16a34a">
+
+    <title>{{ code }} - {{ title }} | Zarvex POS</title>
+
+    <!-- Official Zarvex favicon -->
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='images/branding/favicon.svg') }}">
+
+    <!-- Existing error stylesheet -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/error.css') }}">
+
+    <!-- Zarvex branding stylesheet -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/branding.css') }}">
+
+</head>
+
+<body>
+
+    <div class="error-page">
+
+        <!-- DECORATIVE BACKGROUND -->
+
+        <div class="background-circle circle-one"></div>
+        <div class="background-circle circle-two"></div>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="error-container">
+
+            <!-- ZARVEX BRAND -->
+
+            <div class="error-brand">
+
+                <img
+                    src="{{ url_for('static', filename='images/branding/logo-mark.svg') }}"
+                    class="zarvex-brand-mark"
+                    style="width: 56px; height: 56px;"
+                    alt="Zarvex Logo">
+
+                <div>
+
+                    <h2>Zarvex POS</h2>
+
+                    <p>Built for Smarter Business</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ERROR CARD -->
+
+            <section class="error-card">
+
+                <div class="error-icon">
+
+                    {% if code == 400 %}
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <circle cx="12" cy="12" r="9"/>
+
+                        <path d="M12 7v6"/>
+
+                        <path d="M12 16h.01"/>
+
+                    </svg>
+
+                    {% elif code == 403 %}
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <rect x="5" y="10"
+                              width="14" height="11" rx="2"/>
+
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                        <path d="M12 14v3"/>
+
+                    </svg>
+
+                    {% elif code == 404 %}
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <path d="M13 3H5v18h8"/>
+
+                        <path d="M13 3v5h5"/>
+
+                        <path d="M13 3l5 5v3"/>
+
+                        <circle cx="16" cy="16" r="4"/>
+
+                        <path d="M19 19l3 3"/>
+
+                    </svg>
+
+                    {% else %}
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <rect x="3" y="3"
+                              width="18" height="7" rx="2"/>
+
+                        <rect x="3" y="14"
+                              width="18" height="7" rx="2"/>
+
+                        <path d="M7 6.5h.01"/>
+
+                        <path d="M7 17.5h.01"/>
+
+                        <path d="M11 6.5h6"/>
+
+                        <path d="M11 17.5h6"/>
+
+                    </svg>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ERROR DETAILS -->
+
+                <div class="error-code">
+
+                    {{ code }}
+
+                </div>
+
+                <h1>{{ title }}</h1>
+
+                <p class="error-message">
+
+                    {{ message }}
+
+                </p>
+
+
+                <!-- ERROR ACTIONS -->
+
+                <div class="error-actions">
+
+                    <a href="{{ url_for('home') }}"
+                       class="error-button primary-button">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2">
+
+                            <path d="M3 10l9-7 9 7"/>
+
+                            <path d="M5 9v12h14V9"/>
+
+                            <path d="M9 21v-7h6v7"/>
+
+                        </svg>
+
+                        Return to Home
+
+                    </a>
+
+                </div>
+
+
+                <!-- ERROR REFERENCE -->
+
+                <div class="error-reference">
+
+                    ERROR CODE: {{ code }}
+
+                </div>
+
+            </section>
+
+
+            <!-- ZARVEX FOOTER -->
+
+            <footer class="error-footer">
+
+                <p>Zarvex POS &bull; Version 1.0.0</p>
+
+                <small>
+                    Built for Smarter Business.
+                </small>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

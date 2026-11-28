@@ -1,0 +1,155 @@
+
+{% extends "base.html" %}
+
+{% block title %}Employees | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Employee Management{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Employee Management</h1>
+        <p>Manage employee accounts and system permissions.</p>
+    </div>
+
+    <a href="{{ url_for('add_employee') }}"
+       class="btn btn-primary">
+        + Add Employee
+    </a>
+
+</div>
+
+<div class="system-stats">
+
+    <div class="system-stat">
+        <small>Total Employees</small>
+        <h2>{{ stats.total }}</h2>
+    </div>
+
+    <div class="system-stat">
+        <small>Administrators</small>
+        <h2>{{ stats.admins }}</h2>
+    </div>
+
+    <div class="system-stat">
+        <small>Cashiers</small>
+        <h2>{{ stats.cashiers }}</h2>
+    </div>
+
+</div>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h3>Employee Directory</h3>
+            <p>Registered system users</p>
+        </div>
+    </div>
+
+    <form method="GET" class="filter-bar">
+
+        <input type="search"
+               name="search"
+               placeholder="Search employees..."
+               value="{{ search }}">
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+
+        <a href="{{ url_for('employees') }}"
+           class="btn btn-secondary">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="table-container">
+
+        <table class="system-table">
+
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Registered</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for employee in employees %}
+
+                <tr>
+
+                    <td>
+                        <div class="system-user">
+
+                            <div class="system-avatar">
+                                {{ employee.full_name[0] | upper }}
+                            </div>
+
+                            <div>
+                                <strong>{{ employee.full_name }}</strong>
+                                <small>EMP-{{ employee.user_id }}</small>
+                            </div>
+
+                        </div>
+                    </td>
+
+                    <td>{{ employee.username }}</td>
+
+                    <td>
+                        <span class="system-role {{ employee.role }}">
+                            {{ employee.role | capitalize }}
+                        </span>
+                    </td>
+
+                    <td>{{ employee.created_at }}</td>
+
+                    <td>
+
+                        <div class="table-actions">
+
+                            <a class="btn btn-edit"
+                               href="{{ url_for('edit_employee',
+                               user_id=employee.user_id) }}">
+                                Edit
+                            </a>
+
+                            <a class="btn btn-secondary"
+                               href="{{ url_for('reset_employee_password',
+                               user_id=employee.user_id) }}">
+                                Reset Password
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        No employees found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

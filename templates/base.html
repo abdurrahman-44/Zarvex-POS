@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#16a34a">
+
+    <title>
+        {% block title %}Zarvex POS{% endblock %}
+    </title>
+
+    <!-- OFFICIAL FAVICON -->
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static',
+          filename='images/branding/favicon.svg') }}">
+
+
+    <!-- EXISTING STYLESHEETS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/management.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/inventory.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/pos.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/contacts.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/reports.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/system.css') }}">
+
+
+    <!-- ZARVEX BRANDING -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/branding.css') }}">
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+
+    <!-- ==================================
+         SIDEBAR
+    =================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- ZARVEX BRAND -->
+
+        <div class="brand zarvex-brand">
+
+            <img
+                src="{{ url_for('static',
+                filename='images/branding/logo-mark.svg') }}"
+                class="zarvex-brand-mark"
+                alt="Zarvex Logo">
+
+            <div class="zarvex-brand-text">
+
+                <h2 class="zarvex-brand-name">
+
+                    ZARVEX
+
+                </h2>
+
+                <small class="zarvex-brand-subtitle">
+
+                    POS Management System
+
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-label">MAIN MENU</p>
+
+
+            {% if session.get('role') == 'admin' %}
+
+            <a href="{{ url_for('dashboard') }}"
+               class="{{ 'active'
+               if request.endpoint == 'dashboard'
+               else '' }}">
+
+                <span>▦</span>
+
+                Dashboard
+
+            </a>
+
+            {% endif %}
+
+
+            <a href="{{ url_for('pos') }}"
+               class="{{ 'active'
+               if request.endpoint == 'pos'
+               else '' }}">
+
+                <span>▣</span>
+
+                POS Billing
+
+            </a>
+
+
+            <a href="{{ url_for('sales_history') }}"
+               class="{{ 'active'
+               if request.endpoint in [
+                   'sales_history', 'receipt'
+               ] else '' }}">
+
+                <span>▤</span>
+
+                Sales History
+
+            </a>
+
+
+            <!-- ADMINISTRATOR FEATURES -->
+
+            {% if session.get('role') == 'admin' %}
+
+
+            <p class="nav-label">MANAGEMENT</p>
+
+
+            <a href="{{ url_for('products') }}"
+               class="{{ 'active'
+               if request.endpoint in [
+                   'products',
+                   'add_product',
+                   'edit_product'
+               ] else '' }}">
+
+                <span>▣</span>
+
+                Products
+
+            </a>
+
+
+            <a href="{{ url_for('categories') }}"
+               class="{{ 'active'
+               if request.endpoint in [
+                   'categories',
+                   'edit_category'
+               ] else '' }}">
+
+                <span>▧</span>
+
+                Categories
+
+            </a>
+
+
+            <a href="{{ url_for('inventory') }}"
+               class="{{ 'active'
+               if request.endpoint in [
+                   'inventory',
+                   'update_stock',
+                   'stock_history'
+               ] else '' }}">
+
+                <span>▥</span>
+
+                Inventory
+
+            </a>
+
+
+            <a href="{{ url_for('customers') }}"
+               class="{{ 'active'
+               if request.endpoint in [
+                   'customers',
+                   'add_customer',
+                   'edit_customer',
+                   'customer_details'
+               ] else '' }}">
+
+                <span>♙</span>
+
+                Customers
+
+            </a>
+
+
+            <a href="{{ url_for('suppliers') }}"
+               class="{{ 'active'
+               if request.endpoint in [
+                   'suppliers',
+                   'add_supplier',
+                   'edit_supplier',
+                   'supplier_details',
+                   'supplier_assignments'
+               ] else '' }}">
+
+                <span>▣</span>
+
+                Suppliers
+
+            </a>
+
+
+            <p class="nav-label">ANALYTICS</p>
+
+
+            <a href="{{ url_for('reports') }}"
+               class="{{ 'active'
+               if request.endpoint == 'reports'
+               else '' }}">
+
+                <span>▥</span>
+
+                Sales Reports
+
+            </a>
+
+
+            <p class="nav-label">SYSTEM</p>
+
+
+            <a href="{{ url_for('employees') }}"
+               class="{{ 'active'
+               if request.endpoint in [
+                   'employees',
+                   'add_employee',
+                   'edit_employee',
+                   'reset_employee_password'
+               ] else '' }}">
+
+                <span>♙</span>
+
+                Employees
+
+            </a>
+
+
+            <a href="{{ url_for('settings') }}"
+               class="{{ 'active'
+               if request.endpoint == 'settings'
+               else '' }}">
+
+                <span>⚙</span>
+
+                Settings
+
+            </a>
+
+
+            {% endif %}
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <strong>Zarvex POS</strong>
+
+            <p>
+
+                <span class="zarvex-version">
+
+                    Version 1.0.0
+
+                </span>
+
+            </p>
+
+            <small>
+
+                Built for Smarter Business
+
+            </small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==================================
+         MAIN WORKSPACE
+    =================================== -->
+
+    <div class="workspace">
+
+
+        <!-- TOP NAVIGATION -->
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+
+                Zarvex /
+
+                {% block breadcrumb %}
+
+                    Dashboard
+
+                {% endblock %}
+
+            </div>
+
+
+            <div class="topbar-right">
+
+
+                <!-- USER PROFILE -->
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">
+
+                        {{ (session.get('full_name')
+                            or 'User')[0] | upper }}
+
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong>
+
+                            {{ session.get(
+                                'full_name', 'User'
+                            ) }}
+
+                        </strong>
+
+                        <small>
+
+                            {{ session.get(
+                                'role', 'User'
+                            ) | capitalize }}
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURE LOGOUT -->
+
+                <form method="POST"
+                      action="{{ url_for('logout') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            class="logout-btn">
+
+                        Logout
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages =
+                get_flashed_messages(
+                    with_categories=true
+                )
+            %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                    <div class="notification {{ category }}"
+                         role="alert">
+
+                        {{ message }}
+
+                    </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            {% block content %}
+
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+
+{% extends "base.html" %}
+
+{% block title %}Categories | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Categories{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Categories</h1>
+        <p>Organize your supermarket products.</p>
+    </div>
+
+    <a href="{{ url_for('products') }}"
+       class="btn btn-secondary">
+        View Products
+    </a>
+
+</div>
+
+<div class="management-grid">
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Add Category</h3>
+                <p>Create a new product category.</p>
+            </div>
+        </div>
+
+        <form method="POST">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="form-group">
+
+                <label>Category Name</label>
+
+                <input type="text"
+                       name="category_name"
+                       placeholder="e.g. Beverages"
+                       maxlength="100"
+                       required>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary full-width">
+                + Add Category
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h3>All Categories</h3>
+                <p>{{ categories | length }} registered categories</p>
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category Name</th>
+                        <th>Products</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for category in categories %}
+
+                    <tr>
+
+                        <td>#{{ category.category_id }}</td>
+
+                        <td>{{ category.category_name }}</td>
+
+                        <td>
+                            <span class="neutral-badge">
+                                {{ category.product_count }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <details class="edit-details">
+
+                                    <summary class="btn btn-edit">
+                                        Edit
+                                    </summary>
+
+                                    <form method="POST"
+                                          action="{{ url_for('edit_category', category_id=category.category_id) }}">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token() }}">
+
+                                        <div class="form-group">
+
+                                            <input type="text"
+                                                   name="category_name"
+                                                   value="{{ category.category_name }}"
+                                                   maxlength="100"
+                                                   required>
+
+                                        </div>
+
+                                        <button class="btn btn-primary">
+                                            Save
+                                        </button>
+
+                                    </form>
+
+                                </details>
+
+                                {% if category.product_count == 0 %}
+
+                                <details class="edit-details">
+
+                                    <summary class="btn btn-danger">
+                                        Delete
+                                    </summary>
+
+                                    <form method="POST"
+                                          action="{{ url_for('delete_category', category_id=category.category_id) }}">
+
+                                        <input type="hidden"
+                                               name="csrf_token"
+                                               value="{{ csrf_token() }}">
+
+                                        <p>Delete this category?</p>
+
+                                        <button class="btn btn-danger">
+                                            Confirm Delete
+                                        </button>
+
+                                    </form>
+
+                                </details>
+
+                                {% else %}
+
+                                <span class="neutral-badge">
+                                    In Use
+                                </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            No categories yet. Add your first category.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

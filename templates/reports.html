@@ -1,0 +1,956 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Sales Reports | Zarvex POS
+{% endblock %}
+
+{% block breadcrumb %}
+Sales Reports & Analytics
+{% endblock %}
+
+{% block content %}
+
+<div class="reports-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-heading">
+
+        <div>
+            <h1>Sales Reports & Analytics</h1>
+
+            <p>
+                Monitor business performance,
+                revenue and profitability.
+            </p>
+        </div>
+
+        <div class="report-actions no-print">
+
+            <a href="{{ url_for('export_reports',
+                period=period,
+                date_from=date_from,
+                date_to=date_to) }}"
+               class="btn btn-primary">
+
+                ↓ Export CSV
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- PRINT HEADER -->
+
+    <div class="report-print-header">
+
+        <h1>ZARVEX POS</h1>
+
+        <h2>Business Performance Report</h2>
+
+        <p>
+            Period: {{ date_from }} to {{ date_to }}
+        </p>
+
+        <p>Generated: {{ generated_at }}</p>
+
+    </div>
+
+
+    <!-- DATE FILTERS -->
+
+    <section class="panel report-filter-panel no-print">
+
+        <div class="report-period-buttons">
+
+            <a href="{{ url_for('reports', period='today') }}"
+               class="report-period {{ 'selected' if period == 'today' else '' }}">
+
+                Today
+
+            </a>
+
+            <a href="{{ url_for('reports', period='week') }}"
+               class="report-period {{ 'selected' if period == 'week' else '' }}">
+
+                Last 7 Days
+
+            </a>
+
+            <a href="{{ url_for('reports', period='month') }}"
+               class="report-period {{ 'selected' if period == 'month' else '' }}">
+
+                This Month
+
+            </a>
+
+        </div>
+
+        <form method="GET"
+              action="{{ url_for('reports') }}"
+              class="report-date-form">
+
+            <input type="hidden"
+                   name="period"
+                   value="custom">
+
+            <div class="form-group">
+
+                <label for="date_from">From</label>
+
+                <input type="date"
+                       id="date_from"
+                       name="date_from"
+                       value="{{ date_from }}"
+                       max="{{ today }}"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="date_to">To</label>
+
+                <input type="date"
+                       id="date_to"
+                       name="date_to"
+                       value="{{ date_to }}"
+                       max="{{ today }}"
+                       required>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                Apply Filter
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- REPORT INFORMATION -->
+
+    <div class="report-range">
+
+        <div>
+
+            <strong>Reporting Period</strong>
+
+            <p>
+                {{ date_from }} — {{ date_to }}
+            </p>
+
+        </div>
+
+        <small class="no-print">
+            Press Ctrl + P to print or save as PDF.
+        </small>
+
+    </div>
+
+
+    <!-- FINANCIAL STATISTICS -->
+
+    <div class="report-stats-grid">
+
+        <div class="report-stat-card">
+
+            <div class="report-stat-icon green">Rs.</div>
+
+            <p>Total Revenue</p>
+
+            <h2>{{ report.revenue | money }}</h2>
+
+            <small>Sales after discounts</small>
+
+        </div>
+
+        <div class="report-stat-card">
+
+            <div class="report-stat-icon orange">▤</div>
+
+            <p>Cost of Goods Sold</p>
+
+            <h2>{{ report.cost_of_goods | money }}</h2>
+
+            <small>Historical product costs</small>
+
+        </div>
+
+        <div class="report-stat-card">
+
+            <div class="report-stat-icon blue">↗</div>
+
+            <p>Gross Profit</p>
+
+            <h2 class="{{ 'report-negative' if report.gross_profit < 0 else 'report-positive' }}">
+
+                {{ report.gross_profit | money }}
+
+            </h2>
+
+            <small>Revenue minus product costs</small>
+
+        </div>
+
+        <div class="report-stat-card">
+
+            <div class="report-stat-icon purple">%</div>
+
+            <p>Gross Profit Margin</p>
+
+            <h2 class="{{ 'report-negative' if report.profit_margin is not none and report.profit_margin < 0 else '' }}">
+
+                {% if report.profit_margin is not none %}
+
+                    {{ "%.2f" | format(report.profit_margin) }}%
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </h2>
+
+            <small>Gross profit as a share of revenue</small>
+
+        </div>
+
+        <div class="report-stat-card">
+
+            <div class="report-stat-icon cyan">▤</div>
+
+            <p>Total Transactions</p>
+
+            <h2>{{ report.transactions }}</h2>
+
+            <small>Completed sales</small>
+
+        </div>
+
+        <div class="report-stat-card">
+
+            <div class="report-stat-icon pink">▣</div>
+
+            <p>Items Sold</p>
+
+            <h2>{{ report.items_sold }}</h2>
+
+            <small>Total product units sold</small>
+
+        </div>
+
+        <div class="report-stat-card">
+
+            <div class="report-stat-icon green">Rs.</div>
+
+            <p>Average Transaction</p>
+
+            <h2>{{ report.average_sale | money }}</h2>
+
+            <small>Average sale value</small>
+
+        </div>
+
+        <div class="report-stat-card">
+
+            <div class="report-stat-icon orange">%</div>
+
+            <p>Total Discounts</p>
+
+            <h2>{{ report.discounts | money }}</h2>
+
+            <small>Discounts given to customers</small>
+
+        </div>
+
+    </div>
+
+
+    <!-- REVENUE AND PROFIT CHART -->
+
+    <section class="panel report-section">
+
+        <div class="panel-heading">
+
+            <div>
+
+                <h3>Revenue & Gross Profit</h3>
+
+                <p>Daily financial performance</p>
+
+            </div>
+
+            <div class="report-chart-legend">
+
+                <span>
+                    <i class="legend-revenue"></i>
+                    Revenue
+                </span>
+
+                <span>
+                    <i class="legend-profit"></i>
+                    Gross Profit
+                </span>
+
+                <span>
+                    <i class="legend-loss"></i>
+                    Gross Loss
+                </span>
+
+            </div>
+
+        </div>
+
+        {% if report.transactions > 0 %}
+
+        <div class="report-chart-scroll">
+
+            <div class="report-chart">
+
+                {% for day in report.daily_sales %}
+
+                <div class="report-chart-column">
+
+                    <div class="report-bar-area">
+
+                        <div class="report-bar revenue-bar"
+                             style="height: {{ day.revenue_height }}%;"
+                             title="{{ day.label }}: Revenue {{ day.revenue | money }}">
+
+                        </div>
+
+                        <div class="report-bar {{ 'loss-bar' if day.profit < 0 else 'profit-bar' }}"
+                             style="height: {{ day.profit_height }}%;"
+                             title="{{ day.label }}: Gross Profit {{ day.profit | money }}">
+
+                        </div>
+
+                    </div>
+
+                    <span class="report-chart-label">
+
+                        {{ day.label }}
+
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <p class="report-chart-note">
+
+            Red bars represent the magnitude of a
+            gross loss. Hover over a bar to view
+            its exact amount.
+
+        </p>
+
+        {% else %}
+
+        <div class="report-empty">
+
+            <span>▥</span>
+
+            <h3>No sales data available</h3>
+
+            <p>
+                Complete a sale or select another
+                reporting period.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- PRODUCTS AND PAYMENT METHODS -->
+
+    <div class="report-two-columns">
+
+        <section class="panel report-section">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Best-selling Products</h3>
+                    <p>Top 10 products by units sold</p>
+                </div>
+
+            </div>
+
+            <div class="report-ranking-list">
+
+                {% for product in report.top_products %}
+
+                <div class="report-ranking-item">
+
+                    <div class="report-ranking-heading">
+
+                        <span class="report-rank">
+
+                            {{ loop.index }}
+
+                        </span>
+
+                        <div class="report-ranking-name">
+
+                            <strong>
+
+                                {{ product.product_name }}
+
+                            </strong>
+
+                            <small>
+
+                                {{ product.barcode }}
+
+                            </small>
+
+                        </div>
+
+                        <strong>
+
+                            {{ product.quantity_sold }} sold
+
+                        </strong>
+
+                    </div>
+
+                    <div class="report-progress-track">
+
+                        <div class="report-progress-fill"
+                             style="width: {{ product.percentage }}%;">
+
+                        </div>
+
+                    </div>
+
+                    <small class="report-product-revenue">
+
+                        Sales before discounts:
+                        {{ product.gross_sales | money }}
+
+                    </small>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty-state">
+
+                    No products sold during this period.
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENT ANALYSIS -->
+
+        <section class="panel report-section">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Payment Methods</h3>
+                    <p>Revenue by payment type</p>
+                </div>
+
+            </div>
+
+            <div class="report-payment-total">
+
+                <small>Total Recorded Revenue</small>
+
+                <h2>{{ report.revenue | money }}</h2>
+
+            </div>
+
+            {% for payment in report.payments %}
+
+            <div class="report-payment-item">
+
+                <div class="report-payment-heading">
+
+                    <div>
+
+                        <strong>
+
+                            {{ payment.payment_method }}
+
+                        </strong>
+
+                        <small>
+
+                            {{ payment.transactions }}
+                            transactions
+
+                        </small>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+
+                            {{ payment.revenue | money }}
+
+                        </strong>
+
+                        <small>
+
+                            {{ "%.1f" | format(payment.percentage) }}%
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="report-progress-track">
+
+                    <div class="report-progress-fill {{ 'card-payment-fill' if payment.payment_method == 'Card' else '' }}"
+                         style="width: {{ payment.percentage }}%;">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                No payments recorded.
+
+            </div>
+
+            {% endfor %}
+
+
+            <!-- CUSTOMER ANALYSIS -->
+
+            <div class="report-customer-summary">
+
+                <h3>Customer Transactions</h3>
+
+                <div class="report-customer-grid">
+
+                    <div>
+
+                        <small>Registered</small>
+
+                        <strong>
+
+                            {{ report.customer_stats.registered_sales }}
+
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <small>Walk-in</small>
+
+                        <strong>
+
+                            {{ report.customer_stats.walkin_sales }}
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- CATEGORY PERFORMANCE -->
+
+    <section class="panel report-section">
+
+        <div class="panel-heading">
+
+            <div>
+
+                <h3>Category Performance</h3>
+
+                <p>
+                    Product sales by current category,
+                    before transaction discounts.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table class="report-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Category</th>
+                        <th>Units Sold</th>
+                        <th>Gross Sales</th>
+                        <th>Product Cost</th>
+                        <th>Profit Before Discounts</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for category in report.categories %}
+
+                    <tr>
+
+                        <td>
+
+                            <strong>
+
+                                {{ category.category_name }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            {{ category.quantity_sold }}
+
+                        </td>
+
+                        <td>
+
+                            {{ category.gross_sales | money }}
+
+                        </td>
+
+                        <td>
+
+                            {{ category.product_cost | money }}
+
+                        </td>
+
+                        <td class="{{ 'report-negative' if category.gross_sales < category.product_cost else 'report-positive' }}">
+
+                            {{ (category.gross_sales - category.product_cost) | money }}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="5" class="empty-state">
+
+                            No category sales available.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- CASHIER PERFORMANCE -->
+
+    <section class="panel report-section">
+
+        <div class="panel-heading">
+
+            <div>
+
+                <h3>Cashier Performance</h3>
+
+                <p>Sales recorded by each employee.</p>
+
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table class="report-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Employee</th>
+                        <th>Role</th>
+                        <th>Transactions</th>
+                        <th>Total Revenue</th>
+                        <th>Discounts</th>
+                        <th>Average Sale</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for cashier in report.cashiers %}
+
+                    <tr>
+
+                        <td>
+
+                            <div class="product-name">
+
+                                <div class="contact-avatar">
+
+                                    {{ cashier.full_name[0] | upper }}
+
+                                </div>
+
+                                <strong>
+
+                                    {{ cashier.full_name }}
+
+                                </strong>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            {{ cashier.role | capitalize }}
+
+                        </td>
+
+                        <td>
+
+                            {{ cashier.transactions }}
+
+                        </td>
+
+                        <td class="report-positive">
+
+                            {{ cashier.revenue | money }}
+
+                        </td>
+
+                        <td>
+
+                            {{ cashier.discounts | money }}
+
+                        </td>
+
+                        <td>
+
+                            {{ (cashier.revenue / cashier.transactions) | money }}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="6" class="empty-state">
+
+                            No employee sales recorded.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAILY SALES TABLE -->
+
+    <section class="panel report-section">
+
+        <div class="panel-heading">
+
+            <div>
+
+                <h3>Daily Sales Breakdown</h3>
+
+                <p>
+                    Detailed revenue, costs and
+                    gross profit for each day.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="table-container report-daily-table">
+
+            <table class="report-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+                        <th>Transactions</th>
+                        <th>Items Sold</th>
+                        <th>Revenue</th>
+                        <th>Discounts</th>
+                        <th>Product Cost</th>
+                        <th>Gross Profit</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for day in report.daily_sales %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ day.report_date }}
+
+                        </td>
+
+                        <td>
+
+                            {{ day.transactions }}
+
+                        </td>
+
+                        <td>
+
+                            {{ day.units }}
+
+                        </td>
+
+                        <td>
+
+                            {{ day.revenue | money }}
+
+                        </td>
+
+                        <td>
+
+                            {{ day.discounts | money }}
+
+                        </td>
+
+                        <td>
+
+                            {{ day.cost | money }}
+
+                        </td>
+
+                        <td class="{{ 'report-negative' if day.profit < 0 else 'report-positive' }}">
+
+                            {{ day.profit | money }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+                <tfoot>
+
+                    <tr>
+
+                        <td>TOTAL</td>
+
+                        <td>{{ report.transactions }}</td>
+
+                        <td>{{ report.items_sold }}</td>
+
+                        <td>{{ report.revenue | money }}</td>
+
+                        <td>{{ report.discounts | money }}</td>
+
+                        <td>{{ report.cost_of_goods | money }}</td>
+
+                        <td>
+
+                            {{ report.gross_profit | money }}
+
+                        </td>
+
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- REPORT FOOTER -->
+
+    <div class="report-footer">
+
+        <strong>Zarvex POS Analytics</strong>
+
+        <p>
+            Report generated on {{ generated_at }}
+        </p>
+
+        <small>
+            Gross profit excludes operating expenses
+            and taxes. Product and category sales are
+            shown before transaction-level discounts.
+        </small>
+
+    </div>
+
+</div>
+
+{% endblock %}

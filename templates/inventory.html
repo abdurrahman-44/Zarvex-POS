@@ -1,0 +1,436 @@
+
+{% extends "base.html" %}
+
+{% block title %}Inventory | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Inventory{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Inventory Management</h1>
+        <p>Monitor and manage your supermarket stock.</p>
+    </div>
+
+    <a href="{{ url_for('stock_history') }}"
+       class="btn btn-primary">
+        Stock Movement History
+    </a>
+
+</div>
+
+
+<!-- Inventory statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon green">▣</div>
+        <p>Total Stock Units</p>
+        <h2>{{ stats.total_units }}</h2>
+        <small>Available product quantities</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">Rs.</div>
+        <p>Inventory Cost</p>
+        <h2>{{ stats.inventory_cost | money }}</h2>
+        <small>Stock valued at current purchase prices</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">Rs.</div>
+        <p>Potential Sales Value</p>
+        <h2>{{ stats.potential_sales | money }}</h2>
+        <small>Stock valued at current selling prices</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">!</div>
+        <p>Low Stock</p>
+        <h2>{{ stats.low_stock }}</h2>
+        <small>Products requiring restocking</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon pink">×</div>
+        <p>Out of Stock</p>
+        <h2>{{ stats.out_of_stock }}</h2>
+        <small>Products with zero quantity</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon cyan">Rs.</div>
+        <p>Potential Gross Profit</p>
+        <h2>
+            {{ (stats.potential_sales - stats.inventory_cost) | money }}
+        </h2>
+        <small>Estimated before expenses and losses</small>
+    </div>
+
+</div>
+
+
+<!-- Expiry monitoring -->
+
+<div class="expiry-grid">
+
+    <a href="{{ url_for('inventory', status='expired') }}"
+       class="expiry-card expired-card">
+
+        <div class="expiry-icon">!</div>
+
+        <div>
+            <h3>{{ expired_count }} Expired Products</h3>
+            <p>Review products past their recorded expiry date.</p>
+        </div>
+
+    </a>
+
+    <a href="{{ url_for('inventory', status='expiring') }}"
+       class="expiry-card expiring-card">
+
+        <div class="expiry-icon">◷</div>
+
+        <div>
+            <h3>{{ expiring_count }} Expiring Soon</h3>
+            <p>Products expiring within the next 30 days.</p>
+        </div>
+
+    </a>
+
+</div>
+
+
+<!-- Current inventory -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <h3>Current Inventory</h3>
+            <p>{{ products | length }} products found</p>
+        </div>
+
+    </div>
+
+    <form method="GET"
+          action="{{ url_for('inventory') }}"
+          class="filter-bar">
+
+        <input type="text"
+               name="search"
+               placeholder="Search product or barcode..."
+               value="{{ search }}">
+
+        <select name="status">
+
+            <option value="">All Stock Statuses</option>
+
+            <option value="available"
+                {{ 'selected' if selected_status == 'available' else '' }}>
+                In Stock
+            </option>
+
+            <option value="low"
+                {{ 'selected' if selected_status == 'low' else '' }}>
+                Low Stock
+            </option>
+
+            <option value="out"
+                {{ 'selected' if selected_status == 'out' else '' }}>
+                Out of Stock
+            </option>
+
+            <option value="expired"
+                {{ 'selected' if selected_status == 'expired' else '' }}>
+                Expired
+            </option>
+
+            <option value="expiring"
+                {{ 'selected' if selected_status == 'expiring' else '' }}>
+                Expiring Soon
+            </option>
+
+        </select>
+
+        <button class="btn btn-primary">Search</button>
+
+        <a href="{{ url_for('inventory') }}"
+           class="btn btn-secondary">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="table-container">
+
+        <table class="inventory-table">
+
+            <thead>
+
+                <tr>
+                    <th>Product</th>
+                    <th>Barcode</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Reorder Level</th>
+                    <th>Stock Status</th>
+                    <th>Expiry Date</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="product-name">
+
+                            <div class="product-avatar">
+                                {{ product.product_name[0] | upper }}
+                            </div>
+
+                            <div>
+                                <strong>{{ product.product_name }}</strong>
+                                <small>ID: {{ product.product_id }}</small>
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td class="barcode-text">
+                        {{ product.barcode }}
+                    </td>
+
+                    <td>
+                        {{ product.category_name or 'Uncategorized' }}
+                    </td>
+
+                    <td>
+
+                        <div class="stock-number">
+                            {{ product.stock_quantity }}
+                        </div>
+
+                        {% set target = [product.reorder_level * 3, 1] | max %}
+
+                        {% set percentage = [
+                            product.stock_quantity / target * 100,
+                            100
+                        ] | min %}
+
+                        <div class="stock-track">
+
+                            <div class="stock-fill
+                                {{ 'stock-low' if product.stock_quantity <= product.reorder_level else '' }}"
+                                style="width: {{ percentage }}%;">
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>{{ product.reorder_level }}</td>
+
+                    <td>
+
+                        {% if product.stock_quantity == 0 %}
+
+                            <span class="danger-badge">
+                                Out of Stock
+                            </span>
+
+                        {% elif product.stock_quantity <= product.reorder_level %}
+
+                            <span class="warning-badge">
+                                Low Stock
+                            </span>
+
+                        {% else %}
+
+                            <span class="status-badge">
+                                In Stock
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if product.expiry_date %}
+
+                            <div>{{ product.expiry_date }}</div>
+
+                            {% if product.stock_quantity > 0 %}
+
+                                {% if product.expiry_date < today %}
+
+                                    <span class="danger-badge">
+                                        Expired
+                                    </span>
+
+                                {% elif product.expiry_date <= expiry_limit %}
+
+                                    <span class="warning-badge">
+                                        Expiring Soon
+                                    </span>
+
+                                {% endif %}
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <span class="muted-text">Not set</span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <div class="table-actions">
+
+                            <a href="{{ url_for('update_stock', product_id=product.product_id, movement_type='in') }}"
+                               class="btn btn-stock-in">
+                                + IN
+                            </a>
+
+                            {% if product.stock_quantity > 0 %}
+
+                            <a href="{{ url_for('update_stock', product_id=product.product_id, movement_type='out') }}"
+                               class="btn btn-stock-out">
+                                - OUT
+                            </a>
+
+                            {% else %}
+
+                            <span class="btn btn-disabled">
+                                - OUT
+                            </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="8" class="empty-state">
+                        No matching inventory products found.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- Recent stock movements -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <h3>Recent Stock Movements</h3>
+            <p>Latest inventory changes</p>
+        </div>
+
+        <a href="{{ url_for('stock_history') }}"
+           class="btn btn-secondary">
+            View All
+        </a>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Product</th>
+                    <th>Movement</th>
+                    <th>Quantity</th>
+                    <th>Reason</th>
+                    <th>Date</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for movement in recent_movements %}
+
+                <tr>
+
+                    <td>{{ movement.product_name }}</td>
+
+                    <td>
+
+                        <span class="{{ 'status-badge' if movement.movement_type == 'IN' else 'danger-badge' }}">
+                            STOCK {{ movement.movement_type }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <span class="{{ 'profit-text' if movement.movement_type == 'IN' else 'loss-text' }}">
+
+                            {{ '+' if movement.movement_type == 'IN' else '-' }}{{ movement.quantity }}
+
+                        </span>
+
+                    </td>
+
+                    <td>{{ movement.reason }}</td>
+
+                    <td>{{ movement.local_date }}</td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        No stock movements recorded yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,226 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Products / {{ page_title }}{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>{{ page_title }}</h1>
+        <p>Enter the product information below.</p>
+    </div>
+
+    <a href="{{ url_for('products') }}"
+       class="btn btn-secondary">
+        Back to Products
+    </a>
+
+</div>
+
+<section class="panel form-panel">
+
+    {% if not categories %}
+
+        <div class="notification error">
+
+            Please create at least one category before adding products.
+
+        </div>
+
+        <a href="{{ url_for('categories') }}"
+           class="btn btn-primary">
+            Create Category
+        </a>
+
+    {% else %}
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form-section-heading">
+
+            <h3>Basic Information</h3>
+
+            <p>Product identification and classification.</p>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Product Name *</label>
+
+                <input type="text"
+                       name="product_name"
+                       placeholder="e.g. Fresh Milk 1L"
+                       value="{{ form.get('product_name', '') }}"
+                       maxlength="150"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Barcode *</label>
+
+                <input type="text"
+                       name="barcode"
+                       placeholder="Enter or scan barcode"
+                       value="{{ form.get('barcode', '') }}"
+                       maxlength="50"
+                       required>
+
+                <small>Each product must have a unique barcode.</small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Category *</label>
+
+                <select name="category_id" required>
+
+                    <option value="">Select Category</option>
+
+                    {% for category in categories %}
+
+                    <option value="{{ category.category_id }}"
+
+                        {% if form.get('category_id') | string == category.category_id | string %}
+                            selected
+                        {% endif %}>
+
+                        {{ category.category_name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Expiry Date</label>
+
+                <input type="date"
+                       name="expiry_date"
+                       value="{{ form.get('expiry_date') or '' }}">
+
+                <small>Optional product expiry reference.</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-section-heading">
+
+            <h3>Pricing Information</h3>
+
+            <p>Enter all prices in Sri Lankan rupees.</p>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Purchase Price (Rs.) *</label>
+
+                <input type="number"
+                       name="purchase_price"
+                       step="0.01"
+                       min="0"
+                       max="999999999.99"
+                       placeholder="0.00"
+                       value="{{ form.get('purchase_price', '') }}"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Selling Price (Rs.) *</label>
+
+                <input type="number"
+                       name="selling_price"
+                       step="0.01"
+                       min="0"
+                       max="999999999.99"
+                       placeholder="0.00"
+                       value="{{ form.get('selling_price', '') }}"
+                       required>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-section-heading">
+
+            <h3>Inventory Settings</h3>
+
+            <p>Configure automatic low-stock alerts.</p>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Reorder Level *</label>
+
+                <input type="number"
+                       name="reorder_level"
+                       min="0"
+                       max="1000000"
+                       step="1"
+                       value="{{ form.get('reorder_level', 10) }}"
+                       required>
+
+                <small>
+                    A low-stock alert appears when stock reaches this level.
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="information-note">
+
+            Stock quantities will be managed through the
+            inventory module to maintain stock movement records.
+
+        </div>
+
+        <div class="form-actions">
+
+            <a href="{{ url_for('products') }}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Save Product
+            </button>
+
+        </div>
+
+    </form>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

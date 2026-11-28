@@ -1,0 +1,200 @@
+
+{% extends "base.html" %}
+
+{% block title %}Suppliers | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Suppliers{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Supplier Management</h1>
+        <p>Manage suppliers and product relationships.</p>
+    </div>
+
+    <div class="contact-actions">
+
+        <a href="{{ url_for('supplier_assignments') }}"
+           class="btn btn-secondary">
+            Assign Products
+        </a>
+
+        <a href="{{ url_for('add_supplier') }}"
+           class="btn btn-primary">
+            + Add Supplier
+        </a>
+
+    </div>
+
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon green">▣</div>
+        <p>Total Suppliers</p>
+        <h2>{{ total_suppliers }}</h2>
+        <small>Registered suppliers</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon blue">▤</div>
+        <p>Linked Products</p>
+        <h2>{{ linked_products }}</h2>
+        <small>Products with suppliers</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">!</div>
+        <p>Unassigned Products</p>
+        <h2>{{ unlinked_products }}</h2>
+        <small>Products without suppliers</small>
+    </div>
+
+</div>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h3>Registered Suppliers</h3>
+            <p>{{ suppliers | length }} suppliers found</p>
+        </div>
+    </div>
+
+    <form method="GET" class="filter-bar">
+
+        <input type="text"
+               name="search"
+               value="{{ search }}"
+               placeholder="Search supplier, phone or email...">
+
+        <button type="submit"
+                class="btn btn-primary">
+            Search
+        </button>
+
+        <a href="{{ url_for('suppliers') }}"
+           class="btn btn-secondary">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="supplier-grid">
+
+        {% for supplier in suppliers %}
+
+        <article class="supplier-card">
+
+            <div class="supplier-card-heading">
+
+                <div class="supplier-avatar">
+                    {{ supplier.supplier_name[0] | upper }}
+                </div>
+
+                <div>
+                    <h3>{{ supplier.supplier_name }}</h3>
+                    <small>SUP-{{ supplier.supplier_id }}</small>
+                </div>
+
+            </div>
+
+            <div class="supplier-contact">
+
+                <p>
+                    <strong>Phone:</strong>
+                    {{ supplier.phone or 'Not provided' }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ supplier.email or 'Not provided' }}
+                </p>
+
+                <p>
+                    <strong>Address:</strong>
+                    {{ supplier.address or 'Not provided' }}
+                </p>
+
+            </div>
+
+            <div class="supplier-metrics">
+
+                <div>
+                    <small>Products</small>
+                    <strong>{{ supplier.product_count }}</strong>
+                </div>
+
+                <div>
+                    <small>Stock Units</small>
+                    <strong>{{ supplier.stock_units }}</strong>
+                </div>
+
+            </div>
+
+            <div class="contact-actions">
+
+                <a href="{{ url_for('supplier_details', supplier_id=supplier.supplier_id) }}"
+                   class="btn btn-primary">
+                    View Products
+                </a>
+
+                <a href="{{ url_for('edit_supplier', supplier_id=supplier.supplier_id) }}"
+                   class="btn btn-edit">
+                    Edit
+                </a>
+
+                {% if supplier.product_count == 0 %}
+
+                <details class="edit-details">
+
+                    <summary class="btn btn-danger">
+                        Delete
+                    </summary>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_supplier', supplier_id=supplier.supplier_id) }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <label class="confirm-label">
+                            <input type="checkbox"
+                                   name="confirm_delete"
+                                   value="yes"
+                                   required>
+                            Confirm deletion
+                        </label>
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Confirm
+                        </button>
+
+                    </form>
+
+                </details>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+        {% else %}
+
+        <div class="empty-state">
+            No suppliers found.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

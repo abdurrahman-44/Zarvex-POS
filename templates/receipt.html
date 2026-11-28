@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#16a34a">
+
+    <title>
+        Receipt {{ sale.invoice_number }} | Zarvex POS
+    </title>
+
+    <!-- Official Zarvex favicon -->
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="{{ url_for('static', filename='images/branding/favicon.svg') }}">
+
+    <!-- Existing POS stylesheet -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/pos.css') }}">
+
+    <!-- Zarvex branding stylesheet -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/branding.css') }}">
+
+    <!-- Receipt logo styling -->
+
+    <style>
+
+        .receipt-logo {
+
+            display: block;
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            margin: 0 auto 12px;
+
+        }
+
+        .receipt-brand-footer {
+
+            text-align: center;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 10px;
+
+        }
+
+        .receipt-brand-footer strong {
+
+            color: #15803d;
+
+        }
+
+        .receipt-brand-footer small {
+
+            display: block;
+            margin-top: 5px;
+            color: #64748b;
+            font-size: 9px;
+
+        }
+
+        @media print {
+
+            .receipt-logo {
+
+                width: 38px;
+                height: 38px;
+                filter: grayscale(100%);
+
+            }
+
+            .receipt-brand-footer strong,
+            .receipt-brand-footer small {
+
+                color: #000000;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="receipt-page">
+
+    <!-- RECEIPT NAVIGATION -->
+
+    <div class="receipt-actions">
+
+        <a href="{{ url_for('pos') }}">
+            + New Sale
+        </a>
+
+        <a href="{{ url_for('sales_history') }}">
+            Sales History
+        </a>
+
+    </div>
+
+    <p class="print-instruction">
+        Press Ctrl + P to print or save this receipt as PDF.
+    </p>
+
+
+    <!-- MAIN RECEIPT -->
+
+    <main class="receipt">
+
+
+        <!-- STORE INFORMATION -->
+
+        <header class="receipt-header">
+
+            <img
+                src="{{ url_for('static', filename='images/branding/logo-mark.svg') }}"
+                class="receipt-logo"
+                alt="Zarvex Logo">
+
+            <h1>{{ store_settings.store_name }}</h1>
+
+            {% if store_settings.store_address %}
+
+                <p>{{ store_settings.store_address }}</p>
+
+            {% endif %}
+
+            {% if store_settings.store_phone %}
+
+                <p>Tel: {{ store_settings.store_phone }}</p>
+
+            {% endif %}
+
+            {% if store_settings.store_email %}
+
+                <p>{{ store_settings.store_email }}</p>
+
+            {% endif %}
+
+            <p>SALES RECEIPT</p>
+
+        </header>
+
+
+        <div class="receipt-divider"></div>
+
+
+        <!-- TRANSACTION INFORMATION -->
+
+        <div class="receipt-info">
+
+            <p>
+                Invoice: {{ sale.invoice_number }}
+            </p>
+
+            <p>
+                Date: {{ sale.local_date }}
+            </p>
+
+            <p>
+                Cashier: {{ sale.full_name }}
+            </p>
+
+            <p>
+                Customer: {{ sale.customer_name or 'Walk-in Customer' }}
+            </p>
+
+        </div>
+
+
+        <div class="receipt-divider"></div>
+
+
+        <!-- PURCHASED PRODUCTS -->
+
+        <table class="receipt-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Item</th>
+
+                    <th>Amount</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in items %}
+
+                <tr>
+
+                    <td>
+
+                        {{ item.product_name }}
+
+                        <small>
+
+                            {{ item.quantity }}
+                            ×
+                            {{ item.unit_price | money }}
+
+                        </small>
+
+                    </td>
+
+                    <td>
+
+                        {{ item.total_price | money }}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+
+        <div class="receipt-divider"></div>
+
+
+        <!-- BILLING SUMMARY -->
+
+        <div class="receipt-total-row">
+
+            <span>Subtotal</span>
+
+            <span>{{ sale.subtotal | money }}</span>
+
+        </div>
+
+        <div class="receipt-total-row">
+
+            <span>Discount</span>
+
+            <span>{{ sale.discount | money }}</span>
+
+        </div>
+
+        <div class="receipt-total-row receipt-grand-total">
+
+            <strong>TOTAL</strong>
+
+            <strong>
+
+                {{ sale.total_amount | money }}
+
+            </strong>
+
+        </div>
+
+
+        <div class="receipt-divider"></div>
+
+
+        <!-- PAYMENT INFORMATION -->
+
+        <div class="receipt-total-row">
+
+            <span>Payment</span>
+
+            <span>{{ sale.payment_method }}</span>
+
+        </div>
+
+        <div class="receipt-total-row">
+
+            <span>Paid Amount</span>
+
+            <span>{{ sale.paid_amount | money }}</span>
+
+        </div>
+
+        <div class="receipt-total-row">
+
+            <span>Change</span>
+
+            <span>{{ sale.change_amount | money }}</span>
+
+        </div>
+
+
+        <div class="receipt-divider"></div>
+
+
+        <!-- RECEIPT FOOTER -->
+
+        <footer class="receipt-footer">
+
+            <p>{{ store_settings.receipt_footer }}</p>
+
+            <p>Please visit us again.</p>
+
+
+            <!-- ZARVEX BRANDING -->
+
+            <div class="receipt-brand-footer">
+
+                Powered by <strong>Zarvex POS</strong>
+
+                <small>
+                    Built for Smarter Business
+                </small>
+
+                <small>
+                    Version 1.0.0
+                </small>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

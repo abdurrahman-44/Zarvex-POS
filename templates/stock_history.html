@@ -1,0 +1,226 @@
+
+{% extends "base.html" %}
+
+{% block title %}Stock History | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Inventory / Stock History{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Stock Movement History</h1>
+        <p>Track and review recorded inventory movements.</p>
+    </div>
+
+    <a href="{{ url_for('inventory') }}"
+       class="btn btn-secondary">
+        Back to Inventory
+    </a>
+</div>
+
+<!-- Statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon blue">▤</div>
+        <p>Total Movements</p>
+        <h2>{{ movements | length }}</h2>
+        <small>Matching stock records</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">+</div>
+        <p>Total Stock IN</p>
+        <h2>{{ total_in }}</h2>
+        <small>Total units received</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon pink">−</div>
+        <p>Total Stock OUT</p>
+        <h2>{{ total_out }}</h2>
+        <small>Total units removed</small>
+    </div>
+
+</div>
+
+<!-- Movement records -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h3>Movement Records</h3>
+            <p>Search and filter inventory activity.</p>
+        </div>
+    </div>
+
+    <form method="GET"
+          action="{{ url_for('stock_history') }}">
+
+        <div class="history-filters">
+
+            <div class="form-group">
+                <label>Search Product</label>
+
+                <input type="text"
+                       name="search"
+                       value="{{ search }}"
+                       placeholder="Product or barcode">
+            </div>
+
+            <div class="form-group">
+                <label>Movement Type</label>
+
+                <select name="type">
+
+                    <option value="">All Movements</option>
+
+                    <option value="IN"
+                        {{ 'selected' if selected_type == 'IN' else '' }}>
+                        Stock IN
+                    </option>
+
+                    <option value="OUT"
+                        {{ 'selected' if selected_type == 'OUT' else '' }}>
+                        Stock OUT
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>From Date</label>
+
+                <input type="date"
+                       name="date_from"
+                       value="{{ date_from }}">
+            </div>
+
+            <div class="form-group">
+                <label>To Date</label>
+
+                <input type="date"
+                       name="date_to"
+                       value="{{ date_to }}">
+            </div>
+
+        </div>
+
+        <div class="history-filter-actions">
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Apply Filters
+            </button>
+
+            <a href="{{ url_for('stock_history') }}"
+               class="btn btn-secondary">
+                Reset
+            </a>
+
+        </div>
+
+    </form>
+
+    <div class="table-container">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>Movement ID</th>
+                    <th>Product</th>
+                    <th>Barcode</th>
+                    <th>Type</th>
+                    <th>Quantity</th>
+                    <th>Reason</th>
+                    <th>Date and Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for movement in movements %}
+
+                <tr>
+
+                    <td>#{{ movement.movement_id }}</td>
+
+                    <td>
+                        <div class="product-name">
+
+                            <div class="product-avatar">
+                                {{ movement.product_name[0] | upper }}
+                            </div>
+
+                            <strong>
+                                {{ movement.product_name }}
+                            </strong>
+
+                        </div>
+                    </td>
+
+                    <td class="barcode-text">
+                        {{ movement.barcode }}
+                    </td>
+
+                    <td>
+
+                        {% if movement.movement_type == 'IN' %}
+
+                            <span class="status-badge">
+                                STOCK IN
+                            </span>
+
+                        {% else %}
+
+                            <span class="danger-badge">
+                                STOCK OUT
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <span class="{{ 'profit-text' if movement.movement_type == 'IN' else 'loss-text' }}">
+
+                            {{ '+' if movement.movement_type == 'IN' else '-' }}{{ movement.quantity }}
+
+                        </span>
+
+                    </td>
+
+                    <td class="movement-reason">
+                        {{ movement.reason }}
+                    </td>
+
+                    <td>
+                        {{ movement.local_date }}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" class="empty-state">
+                        No stock movements recorded yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

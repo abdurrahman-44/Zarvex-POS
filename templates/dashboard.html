@@ -1,0 +1,340 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Dashboard overview</h1>
+
+        <p>
+            Welcome back, {{ session.get('full_name') }}.
+            Here is your business overview.
+        </p>
+    </div>
+
+    <div class="date-label">
+        {{ current_date }}
+    </div>
+
+</div>
+
+
+<!-- Statistics cards -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon green">Rs.</div>
+
+        <p>Today's Revenue</p>
+
+        <h2>Rs. {{ "{:,.2f}".format(today_revenue / 100) }}</h2>
+
+        <small>Total sales revenue today</small>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon blue">▤</div>
+
+        <p>Today's Transactions</p>
+
+        <h2>{{ today_transactions }}</h2>
+
+        <small>Completed sales today</small>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon purple">▣</div>
+
+        <p>Total Products</p>
+
+        <h2>{{ total_products }}</h2>
+
+        <small>Registered products</small>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon orange">!</div>
+
+        <p>Low Stock</p>
+
+        <h2>{{ low_stock }}</h2>
+
+        <small>Products requiring attention</small>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon cyan">♙</div>
+
+        <p>Total Customers</p>
+
+        <h2>{{ total_customers }}</h2>
+
+        <small>Registered customers</small>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon pink">▰</div>
+
+        <p>Total Suppliers</p>
+
+        <h2>{{ total_suppliers }}</h2>
+
+        <small>Registered suppliers</small>
+
+    </div>
+
+</div>
+
+
+<!-- Chart and quick actions -->
+
+<div class="dashboard-grid">
+
+    <section class="panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h3>Sales performance</h3>
+                <p>Revenue over the last 7 days</p>
+            </div>
+
+        </div>
+
+        <div class="chart">
+
+            {% for day in weekly_sales %}
+
+            <div class="chart-column">
+
+                <div class="chart-value">
+                    Rs. {{ "{:,.0f}".format(day.amount / 100) }}
+                </div>
+
+                <div class="bar-track">
+
+                    <div class="chart-bar"
+                         style="height: {{ day.height }}%;">
+                    </div>
+
+                </div>
+
+                <div class="chart-label">
+                    {{ day.day }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Quick actions</h3>
+                <p>Frequently used operations</p>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+
+            <a href="{{ url_for('pos') }}"
+               class="quick-action primary">
+
+                <strong>+ New Sale</strong>
+                <small>Open the billing terminal</small>
+
+            </a>
+
+            <a href="{{ url_for('add_product') }}"
+   class="quick-action primary">
+
+    <strong>+ Add Product</strong>
+    <small>Register a new supermarket product</small>
+
+</a>
+
+           <a href="{{ url_for('inventory') }}"
+   class="quick-action primary">
+
+    <strong>Update Stock</strong>
+
+    <small>Manage inventory and stock movements</small>
+
+</a>
+
+
+            <a href="{{ url_for('reports') }}"
+   class="quick-action primary">
+
+    <strong>View Reports</strong>
+
+    <small>
+        Analyze sales and business performance
+    </small>
+
+</a>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- Recent transactions -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <h3>Recent transactions</h3>
+            <p>Latest completed supermarket sales</p>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Invoice</th>
+                    <th>Cashier</th>
+                    <th>Date</th>
+                    <th>Payment</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for sale in recent_sales %}
+
+                <tr>
+
+                    <td>{{ sale.invoice_number }}</td>
+
+                    <td>{{ sale.full_name }}</td>
+
+                    <td>{{ sale.sale_date }}</td>
+
+                    <td>{{ sale.payment_method }}</td>
+
+                    <td>
+                        Rs. {{ "{:,.2f}".format(sale.total_amount / 100) }}
+                    </td>
+
+                    <td>
+                        <span class="status-badge">Completed</span>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        No transactions available yet.
+                        Completed sales will appear here.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- Low stock alerts -->
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <h3>Low-stock alerts</h3>
+            <p>Products that need to be restocked</p>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Available Stock</th>
+                    <th>Reorder Level</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in low_stock_products %}
+
+                <tr>
+                    <td>{{ product.product_name }}</td>
+                    <td>{{ product.stock_quantity }}</td>
+                    <td>{{ product.reorder_level }}</td>
+
+                    <td>
+                        <span class="warning-badge">
+                            Low Stock
+                        </span>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4" class="empty-state">
+                        No low-stock alerts at the moment.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

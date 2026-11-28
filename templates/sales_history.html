@@ -1,0 +1,183 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sales History | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Sales History{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+
+        <h1>Sales Transaction History</h1>
+
+        <p>Review completed sales and print receipts.</p>
+
+    </div>
+
+    <a href="{{ url_for('pos') }}"
+       class="btn btn-primary">
+
+        + New Sale
+
+    </a>
+
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon green">Rs.</div>
+
+        <p>Total Sales Revenue</p>
+
+        <h2>{{ total_revenue | money }}</h2>
+
+        <small>Revenue from matching transactions</small>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon blue">▤</div>
+
+        <p>Total Transactions</p>
+
+        <h2>{{ sales | length }}</h2>
+
+        <small>Completed sales</small>
+
+    </div>
+
+</div>
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <div>
+
+            <h3>Completed Transactions</h3>
+
+            <p>Search invoices and view receipts.</p>
+
+        </div>
+
+    </div>
+
+    <form method="GET"
+          action="{{ url_for('sales_history') }}"
+          class="filter-bar">
+
+        <input type="text"
+               name="search"
+               value="{{ search }}"
+               placeholder="Search invoice number...">
+
+        <button type="submit"
+                class="btn btn-primary">
+
+            Search
+
+        </button>
+
+        <a href="{{ url_for('sales_history') }}"
+           class="btn btn-secondary">
+
+            Reset
+
+        </a>
+
+    </form>
+
+    <div class="table-container">
+
+        <table class="sales-history-table">
+
+            <thead>
+
+                <tr>
+                    <th>Invoice Number</th>
+                    <th>Date</th>
+                    <th>Cashier</th>
+                    <th>Discount</th>
+                    <th>Total Amount</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for sale in sales %}
+
+                <tr>
+
+                    <td class="barcode-text">
+                        {{ sale.invoice_number }}
+                    </td>
+
+                    <td>{{ sale.local_date }}</td>
+
+                    <td>{{ sale.full_name }}</td>
+
+                    <td>{{ sale.discount | money }}</td>
+
+                    <td>
+                        <strong>
+                            {{ sale.total_amount | money }}
+                        </strong>
+                    </td>
+
+                    <td>{{ sale.payment_method }}</td>
+
+                    <td>
+
+                        <span class="status-badge">
+                            Completed
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a href="{{ url_for('receipt', sale_id=sale.sale_id) }}"
+                           class="btn btn-secondary">
+
+                            Receipt
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="8"
+                        class="empty-state">
+
+                        No completed sales found.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

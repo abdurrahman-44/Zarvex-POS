@@ -1,0 +1,475 @@
+
+/* ==========================================
+   ZARVEX POS - PROFESSIONAL ERROR PAGES
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --primary: #16a34a;
+    --primary-dark: #15803d;
+    --primary-light: #f0fdf4;
+
+    --background: #f1f5f9;
+    --white: #ffffff;
+
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+
+    --border: #e2e8f0;
+
+}
+
+body {
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background: var(--background);
+
+    color: var(--text-dark);
+
+    min-height: 100vh;
+
+}
+
+
+/* BACKGROUND */
+
+.error-page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 30px 20px;
+
+}
+
+.background-circle {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    background: rgba(22, 163, 74, 0.06);
+
+}
+
+.circle-one {
+
+    width: 450px;
+
+    height: 450px;
+
+    top: -200px;
+
+    right: -150px;
+
+}
+
+.circle-two {
+
+    width: 500px;
+
+    height: 500px;
+
+    bottom: -250px;
+
+    left: -180px;
+
+}
+
+
+/* MAIN CONTAINER */
+
+.error-container {
+
+    position: relative;
+
+    z-index: 1;
+
+    width: 100%;
+
+    max-width: 480px;
+
+    animation: fadeIn 0.5s ease;
+
+}
+
+
+/* BRAND */
+
+.error-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 28px;
+
+}
+
+.brand-logo {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 13px;
+
+    background: var(--primary);
+
+    color: var(--white);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 26px;
+
+    font-weight: 800;
+
+    box-shadow: 0 6px 15px rgba(22, 163, 74, 0.2);
+
+}
+
+.error-brand h2 {
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+}
+
+.error-brand p {
+
+    font-size: 11px;
+
+    color: var(--text-muted);
+
+    margin-top: 4px;
+
+}
+
+
+/* ERROR CARD */
+
+.error-card {
+
+    background: var(--white);
+
+    padding: 40px 32px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.06);
+
+}
+
+
+/* ERROR ICON */
+
+.error-icon {
+
+    width: 76px;
+
+    height: 76px;
+
+    border-radius: 50%;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    margin: 0 auto 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.error-icon svg {
+
+    width: 38px;
+
+    height: 38px;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+/* ERROR CODE */
+
+.error-code {
+
+    font-size: 90px;
+
+    font-weight: 800;
+
+    letter-spacing: -5px;
+
+    line-height: 1.2;
+
+    color: var(--primary);
+
+    margin-bottom: 8px;
+
+}
+
+
+/* ERROR MESSAGE */
+
+.error-card h1 {
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    margin-bottom: 15px;
+
+}
+
+.error-message {
+
+    color: var(--text-muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    max-width: 340px;
+
+    margin: 0 auto 28px;
+
+}
+
+
+/* ACTION BUTTONS */
+
+.error-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+}
+
+.error-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 13px 24px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: 0.2s ease;
+
+}
+
+.primary-button {
+
+    background: var(--primary);
+
+    color: var(--white);
+
+    box-shadow: 0 5px 12px rgba(22, 163, 74, 0.15);
+
+}
+
+.primary-button:hover {
+
+    background: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+}
+
+.error-button:focus-visible {
+
+    outline: 3px solid #86efac;
+
+    outline-offset: 4px;
+
+}
+
+.error-button svg {
+
+    width: 18px;
+
+    height: 18px;
+
+}
+
+
+/* ERROR REFERENCE */
+
+.error-reference {
+
+    margin-top: 28px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* FOOTER */
+
+.error-footer {
+
+    text-align: center;
+
+    margin-top: 24px;
+
+    color: var(--text-muted);
+
+}
+
+.error-footer p {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    margin-bottom: 6px;
+
+}
+
+.error-footer small {
+
+    font-size: 11px;
+
+}
+
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+
+    .error-card {
+
+        padding: 30px 20px;
+
+    }
+
+    .error-code {
+
+        font-size: 72px;
+
+    }
+
+    .error-card h1 {
+
+        font-size: 22px;
+
+    }
+
+    .error-message {
+
+        font-size: 13px;
+
+    }
+
+    .error-button {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .error-container {
+
+        animation: none;
+
+    }
+
+    .error-button {
+
+        transition: none;
+
+    }
+
+}

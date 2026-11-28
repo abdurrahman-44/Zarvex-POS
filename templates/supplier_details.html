@@ -1,0 +1,154 @@
+
+{% extends "base.html" %}
+
+{% block title %}Supplier Details | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Suppliers / Details{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Supplier Details</h1>
+        <p>Supplier information and assigned products.</p>
+    </div>
+
+    <a href="{{ url_for('suppliers') }}"
+       class="btn btn-secondary">
+        Back to Suppliers
+    </a>
+
+</div>
+
+<section class="panel contact-detail-banner">
+
+    <div class="large-contact-avatar">
+        {{ supplier.supplier_name[0] | upper }}
+    </div>
+
+    <div class="contact-detail-info">
+
+        <h2>{{ supplier.supplier_name }}</h2>
+
+        <p>Supplier ID: SUP-{{ supplier.supplier_id }}</p>
+
+        <p>Phone: {{ supplier.phone or 'Not provided' }}</p>
+
+        <p>Email: {{ supplier.email or 'Not provided' }}</p>
+
+        <p>Address: {{ supplier.address or 'Not provided' }}</p>
+
+    </div>
+
+    <a href="{{ url_for('edit_supplier', supplier_id=supplier.supplier_id) }}"
+       class="btn btn-edit">
+        Edit Supplier
+    </a>
+
+</section>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon blue">▣</div>
+        <p>Assigned Products</p>
+        <h2>{{ products | length }}</h2>
+        <small>Linked product records</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">▤</div>
+        <p>Stock Units</p>
+        <h2>{{ total_units }}</h2>
+        <small>Current stock of assigned products</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">Rs.</div>
+        <p>Inventory Value</p>
+        <h2>{{ stock_value | money }}</h2>
+        <small>Current purchase price valuation</small>
+    </div>
+
+</div>
+
+<section class="panel">
+
+    <div class="panel-heading">
+
+        <div>
+            <h3>Assigned Products</h3>
+            <p>Products linked to this supplier.</p>
+        </div>
+
+        <a href="{{ url_for('supplier_assignments') }}"
+           class="btn btn-primary">
+            Assign Products
+        </a>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Barcode</th>
+                    <th>Category</th>
+                    <th>Purchase Price</th>
+                    <th>Stock</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+
+                    <td>{{ product.product_name }}</td>
+
+                    <td>{{ product.barcode }}</td>
+
+                    <td>
+                        {{ product.category_name or 'General' }}
+                    </td>
+
+                    <td>{{ product.purchase_price | money }}</td>
+
+                    <td>{{ product.stock_quantity }}</td>
+
+                    <td>
+
+                        <a href="{{ url_for('edit_product', product_id=product.product_id) }}"
+                           class="btn btn-edit">
+                            Edit Product
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        No products assigned to this supplier.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

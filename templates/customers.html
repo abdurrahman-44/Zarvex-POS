@@ -1,0 +1,202 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customers | Zarvex POS{% endblock %}
+
+{% block breadcrumb %}Customers{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>Customer Management</h1>
+        <p>Manage customers and their purchase history.</p>
+    </div>
+
+    <a href="{{ url_for('add_customer') }}"
+       class="btn btn-primary">
+        + Add Customer
+    </a>
+
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon blue">♙</div>
+        <p>Total Customers</p>
+        <h2>{{ total_customers }}</h2>
+        <small>Registered customers</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">▤</div>
+        <p>Customer Purchases</p>
+        <h2>{{ stats.total_purchases }}</h2>
+        <small>Registered customer transactions</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">Rs.</div>
+        <p>Total Customer Spending</p>
+        <h2>{{ stats.total_spending | money }}</h2>
+        <small>Revenue from registered customers</small>
+    </div>
+
+</div>
+
+<section class="panel">
+
+    <div class="panel-heading">
+        <div>
+            <h3>Registered Customers</h3>
+            <p>{{ customers | length }} customers found</p>
+        </div>
+    </div>
+
+    <form method="GET" class="filter-bar">
+
+        <input type="text"
+               name="search"
+               value="{{ search }}"
+               placeholder="Search name, phone or email...">
+
+        <button type="submit"
+                class="btn btn-primary">
+            Search
+        </button>
+
+        <a href="{{ url_for('customers') }}"
+           class="btn btn-secondary">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="table-container">
+
+        <table class="contacts-table">
+
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Purchases</th>
+                    <th>Total Spending</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for customer in customers %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="product-name">
+
+                            <div class="contact-avatar">
+                                {{ customer.customer_name[0] | upper }}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ customer.customer_name }}
+                                </strong>
+
+                                <small>
+                                    CUS-{{ customer.customer_id }}
+                                </small>
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>{{ customer.phone or '-' }}</td>
+
+                    <td>{{ customer.email or '-' }}</td>
+
+                    <td>{{ customer.purchase_count }}</td>
+
+                    <td class="profit-text">
+                        {{ customer.total_spent | money }}
+                    </td>
+
+                    <td>
+
+                        <div class="table-actions">
+
+                            <a class="btn btn-secondary"
+                               href="{{ url_for('customer_details', customer_id=customer.customer_id) }}">
+                                View
+                            </a>
+
+                            <a class="btn btn-edit"
+                               href="{{ url_for('edit_customer', customer_id=customer.customer_id) }}">
+                                Edit
+                            </a>
+
+                            {% if customer.purchase_count == 0 %}
+
+                            <details class="edit-details">
+
+                                <summary class="btn btn-danger">
+                                    Delete
+                                </summary>
+
+                                <form method="POST"
+                                      action="{{ url_for('delete_customer', customer_id=customer.customer_id) }}">
+
+                                    <input type="hidden"
+                                           name="csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    <label class="confirm-label">
+                                        <input type="checkbox"
+                                               name="confirm_delete"
+                                               value="yes"
+                                               required>
+                                        Confirm deletion
+                                    </label>
+
+                                    <button type="submit"
+                                            class="btn btn-danger">
+                                        Confirm
+                                    </button>
+
+                                </form>
+
+                            </details>
+
+                            {% endif %}
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        No customers found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}
