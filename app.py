@@ -28,7 +28,7 @@ from suppliers import register_supplier_routes
 from reports import register_report_routes
 from employees import register_employee_routes
 from settings import register_settings_routes
-
+from demo import register_demo_routes
 
 # ==========================================
 # APPLICATION CONFIGURATION
@@ -1913,6 +1913,11 @@ register_settings_routes(
     admin_required
 )
 
+# ==========================================
+# PUBLIC DEMO MODE
+# ==========================================
+
+register_demo_routes(app)
 
 # ==========================================
 # START APPLICATION

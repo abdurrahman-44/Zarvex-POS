@@ -230,3 +230,63 @@ body {
     }
 
 }
+
+/* ==========================================
+   ZARVEX PUBLIC DEMO ACCESS
+   ========================================== */
+
+.demo-access {
+    margin-top: 24px;
+}
+
+.demo-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.demo-divider::before,
+.demo-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.demo-divider span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #64748b;
+}
+
+.demo-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid #16a34a;
+    border-radius: 10px;
+    background: rgba(22, 163, 74, 0.06);
+    color: #16a34a;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.demo-button:hover {
+    background: #16a34a;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(22, 163, 74, 0.25);
+}
+
+.demo-description {
+    text-align: center;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 10px;
+}

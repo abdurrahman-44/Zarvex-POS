@@ -206,7 +206,8 @@ class ApplicationTests(unittest.TestCase):
                 "suppliers.py",
                 "reports.py",
                 "employees.py",
-                "settings.py"
+                "settings.py",
+                "demo.py"
 
             ]
 

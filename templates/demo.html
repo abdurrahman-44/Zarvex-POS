@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16a34a">
+
+    <title>Live Demo | Zarvex POS</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="{{ url_for('static', filename='images/branding/favicon.svg') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/demo.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <img src="{{ url_for('static', filename='images/branding/logo-mark.svg') }}"
+             alt="Zarvex Logo">
+        <div>
+            <h2>ZARVEX POS</h2>
+            <small>Retail Management System</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#overview">Overview</a>
+        <a href="#inventory">Inventory</a>
+        <a href="#billing">Billing</a>
+        <a href="{{ url_for('login') }}" class="exit-button">
+            Exit Demo
+        </a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="demo-notice">
+        <strong>● LIVE DEMO MODE</strong>
+        <p>
+            Explore Zarvex POS using fictional data.
+            No real transactions or database changes are made.
+        </p>
+    </div>
+
+    <section id="overview">
+
+        <div class="hero">
+            <span class="eyebrow">ZARVEX EXPERIENCE</span>
+            <h1>Smarter retail.<br>Simpler management.</h1>
+            <p>
+                Experience the future of supermarket
+                management with Zarvex POS.
+            </p>
+            <a href="#billing" class="primary-button">
+                Try Billing Simulator →
+            </a>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-icon">💰</span>
+                <p>Sample Revenue</p>
+                <h2>Rs. 48,750</h2>
+                <small>Illustrative sales data</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">🛒</span>
+                <p>Sample Transactions</p>
+                <h2>128</h2>
+                <small>Demonstration only</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">📦</span>
+                <p>Total Products</p>
+                <h2>{{ total_products }}</h2>
+                <small>Sample inventory</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">📊</span>
+                <p>Stock Units</p>
+                <h2>{{ total_stock }}</h2>
+                <small>Available demo stock</small>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Weekly Sales Performance</h2>
+                    <p>Illustrative business analytics</p>
+                </div>
+                <span class="tag">SAMPLE DATA</span>
+            </div>
+
+            <div class="chart">
+
+                {% for day, height in [
+                    ('Mon', 42), ('Tue', 65),
+                    ('Wed', 54), ('Thu', 85),
+                    ('Fri', 72), ('Sat', 100),
+                    ('Sun', 89)
+                ] %}
+
+                <div class="chart-column">
+                    <div class="bar-track">
+                        <div class="bar"
+                             style="height: {{ height }}%">
+                        </div>
+                    </div>
+                    <span>{{ day }}</span>
+                </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </section>
+
+    <section id="inventory" class="panel">
+
+        <div class="section-heading">
+            <div>
+                <h2>Product Inventory</h2>
+                <p>Explore our sample supermarket inventory.</p>
+            </div>
+        </div>
+
+        <input type="search"
+               id="productSearch"
+               class="search-input"
+               placeholder="Search products or categories..."
+               aria-label="Search inventory">
+
+        <div class="table-wrapper">
+
+            <table id="inventoryTable">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Selling Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for product in products %}
+
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.category }}</td>
+                        <td>Rs. {{ "%.2f"|format(product.price) }}</td>
+                        <td>{{ product.stock }}</td>
+                        <td>
+                            <span class="stock-status">
+                                In Stock
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <section id="billing">
+
+        <div class="section-heading">
+            <div>
+                <h2>Interactive Billing Simulator</h2>
+                <p>Try creating a sample supermarket bill.</p>
+            </div>
+        </div>
+
+        <div class="billing-layout">
+
+            <div class="product-grid">
+
+                {% for product in products %}
+
+                <div class="product-card">
+
+                    <div class="product-icon">🛍️</div>
+
+                    <span class="category">
+                        {{ product.category }}
+                    </span>
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p class="price">
+                        Rs. {{ "%.2f"|format(product.price) }}
+                    </p>
+
+                    <small>{{ product.stock }} units available</small>
+
+                    <button type="button"
+                            class="add-button"
+                            data-index="{{ loop.index0 }}">
+                        + Add to Cart
+                    </button>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <aside class="cart-panel">
+
+                <h2>🛒 Shopping Cart</h2>
+
+                <div id="cartItems">
+                    <p class="empty-cart">Your cart is empty.</p>
+                </div>
+
+                <div class="totals">
+
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">Rs. 0.00</strong>
+                    </div>
+
+                    <label for="discount">Discount (%)</label>
+
+                    <input type="number"
+                           id="discount"
+                           min="0"
+                           max="100"
+                           value="0">
+
+                    <div class="total-row">
+                        <span>Discount</span>
+                        <strong id="discountAmount">Rs. 0.00</strong>
+                    </div>
+
+                    <div class="grand-total">
+                        <span>Total Amount</span>
+                        <h2 id="grandTotal">Rs. 0.00</h2>
+                    </div>
+
+                    <label for="paymentMethod">
+                        Payment Method
+                    </label>
+
+                    <select id="paymentMethod">
+                        <option value="Cash">Cash</option>
+                        <option value="Card">Card</option>
+                    </select>
+
+                    <button type="button"
+                            id="checkoutButton"
+                            class="primary-button"
+                            disabled>
+                        Complete Demo Sale
+                    </button>
+
+                    <button type="button"
+                            id="clearButton"
+                            class="clear-button">
+                        Clear Cart
+                    </button>
+
+                </div>
+
+                <p class="safe-note">
+                    🔒 Simulation only. No real payments
+                    or database updates.
+                </p>
+
+            </aside>
+
+        </div>
+
+        <div id="receipt" class="panel receipt-panel" hidden>
+
+            <h2>✓ Demo Transaction Completed</h2>
+
+            <p id="receiptDetails"></p>
+
+            <p>
+                This is a simulated transaction.
+                No actual payment was processed.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <img src="{{ url_for('static', filename='images/branding/logo-mark.svg') }}"
+         alt="Zarvex Logo">
+
+    <h2>ZARVEX POS</h2>
+
+    <p>Built for Smarter Business.</p>
+
+    <a href="https://github.com/abdurrahman-44/Zarvex-POS"
+       target="_blank" rel="noopener noreferrer">
+        View GitHub Repository
+    </a>
+
+    <small>Designed & Developed by Abdurrahman Zarook</small>
+
+    <small>© 2026 Zarvex POS | Version 1.0.0</small>
+</footer>
+
+<script id="demoProducts" type="application/json">
+    {{ products | tojson }}
+</script>
+
+<script src="{{ url_for('static', filename='js/demo.js') }}"></script>
+
+</body>
+</html>
